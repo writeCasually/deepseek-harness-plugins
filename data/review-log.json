@@ -1,6 +1,39 @@
 {
-  "updated_at": "2026-12-01T21:09:37.852Z",
+  "updated_at": "2026-12-03T02:23:03.259Z",
   "decisions": [
+    {
+      "id": "WNLUO/dsh-mobile-plugin",
+      "verdict": "flagged",
+      "compatibility": {
+        "official": false,
+        "compatible": true,
+        "kind": "dsh-bundle+client",
+        "reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle / dsh.client manifest"
+      },
+      "findings": [],
+      "privacy_notes": [
+        "访问第三方网络地址（如 bad.example、dsh-hub.wnluo.com、good.example、w3.org）",
+        "访问第三方网络地址（如 w3.org）",
+        "访问第三方网络地址（如 240e）"
+      ],
+      "evidence": [],
+      "trust_notes": [],
+      "reviewed_commit": "1a77bdbc1a8b45453805f370ff84c4113c52e55e",
+      "review_mode": "full",
+      "scanned_files": 28,
+      "total_files": 994,
+      "osv": {
+        "status": "ok",
+        "findings": 0
+      },
+      "llm_review": {
+        "status": "skipped",
+        "verdict": "none",
+        "rationale": "未配置 LLM_API_KEY",
+        "error": ""
+      },
+      "reviewed_at": "2026-12-03T02:23:03.259Z"
+    },
     {
       "id": "rohitg00/agentmemory",
       "verdict": "blocked",
@@ -64330,39 +64363,6 @@
       "osv": {
         "status": "ok",
         "findings": 1
-      },
-      "llm_review": {
-        "status": "skipped",
-        "verdict": "none",
-        "rationale": "未配置 LLM_API_KEY",
-        "error": ""
-      },
-      "reviewed_at": "2026-08-20T11:21:36.540Z"
-    },
-    {
-      "id": "mrpulor-gh/nuphus-mcp",
-      "verdict": "flagged",
-      "compatibility": {
-        "official": false,
-        "compatible": true,
-        "kind": "code",
-        "reason": "源码/路径引用 @deepseek-ai/dsh 或 @deepseek-ai/cordis"
-      },
-      "findings": [],
-      "privacy_notes": [
-        "读取环境变量（可能包含敏感信息）"
-      ],
-      "evidence": [],
-      "trust_notes": [
-        "仓库创建不足 30 天（2026-08-01）"
-      ],
-      "reviewed_commit": "30f261a1689b0ca4a99ebf753afd3c59dddfdf9b",
-      "review_mode": "full",
-      "scanned_files": 17,
-      "total_files": 85,
-      "osv": {
-        "status": "skipped",
-        "findings": 0
       },
       "llm_review": {
         "status": "skipped",

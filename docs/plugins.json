@@ -1,6 +1,6 @@
 {
   "schema_version": 6,
-  "generated_at": "2026-12-02T06:47:25.508Z",
+  "generated_at": "2026-12-03T02:23:03.259Z",
   "plugins": [
     {
       "id": "omdsh-dev/dsh-open-in-vscode",
@@ -22737,6 +22737,75 @@
       "source": "discovered",
       "review_status": "flagged",
       "reviewed_at": "2026-11-27T12:25:46.851Z"
+    },
+    {
+      "id": "WNLUO/dsh-mobile-plugin",
+      "name": "dsh-mobile-plugin",
+      "author": "WNLUO",
+      "description": "AI-HUB for DeepSeek Harness: iOS/Android client with mobile API (/api/mobile/v1), outbound relay tunnel, LAN pairing, headless host. 手机远程操控 DSH：看会话、发消息、点审批、管文件，无需公网 IP。",
+      "repo_url": "https://github.com/WNLUO/dsh-mobile-plugin",
+      "homepage": "https://ai-hub.wnluo.com",
+      "stars": 567,
+      "forks": 24,
+      "open_issues": 3,
+      "watchers": 0,
+      "pushed_at": "2026-12-02T16:11:24Z",
+      "archived": false,
+      "language": "JavaScript",
+      "license": "MIT",
+      "topics": [
+        "ai-agent",
+        "android",
+        "cordis",
+        "deepseek",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "ios",
+        "mobile",
+        "relay",
+        "remote-control",
+        "self-hosted"
+      ],
+      "category": "plugin",
+      "kind": "dsh-bundle+client",
+      "official": false,
+      "compatibility": "compatible",
+      "compatibility_reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle / dsh.client manifest",
+      "risk_level": "moderate",
+      "risk_notes": [
+        "访问第三方网络地址（如 bad.example、dsh-hub.wnluo.com、good.example、w3.org） @ React/scripts/ssr-smoke.mjs:30",
+        "访问第三方网络地址（如 w3.org） @ React/src/Im.tsx:159",
+        "访问第三方网络地址（如 240e） @ React/src/components/AddressPicker.tsx:53"
+      ],
+      "risk_evidence": [
+        {
+          "explanation": "访问第三方网络地址（如 bad.example、dsh-hub.wnluo.com、good.example、w3.org）",
+          "file": "React/scripts/ssr-smoke.mjs",
+          "line": 30
+        },
+        {
+          "explanation": "访问第三方网络地址（如 w3.org）",
+          "file": "React/src/Im.tsx",
+          "line": 159
+        },
+        {
+          "explanation": "访问第三方网络地址（如 240e）",
+          "file": "React/src/components/AddressPicker.tsx",
+          "line": 53
+        }
+      ],
+      "privacy_risk": true,
+      "privacy_notes": [
+        "访问第三方网络地址（如 bad.example、dsh-hub.wnluo.com、good.example、w3.org）",
+        "访问第三方网络地址（如 w3.org）",
+        "访问第三方网络地址（如 240e）"
+      ],
+      "security_notes": [],
+      "reviewed_commit": "1a77bdbc1a8b45453805f370ff84c4113c52e55e",
+      "source": "discovered",
+      "review_status": "flagged",
+      "reviewed_at": "2026-12-03T02:23:03.259Z"
     }
   ]
 }
