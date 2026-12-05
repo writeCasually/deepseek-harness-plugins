@@ -157,6 +157,7 @@ Full list with per-package descriptions is in [docs/official-plugins.json](docs/
 | [tongflow](https://github.com/tong-io/tongflow) | [@tong-io](https://github.com/tong-io) | TongFlow — Multimodal GenAI Studio |
 | [dsh-computer-use-win](https://github.com/Yu-tao-Li/dsh-computer-use-win) | [@Yu-tao-Li](https://github.com/Yu-tao-Li) | DeepSeek Harness的Windows电脑操控插件 / Windows computer use for DeepSeek Harness |
 | [dsh-model-router](https://github.com/Alice-Marx/dsh-model-router) | [@Alice-Marx](https://github.com/Alice-Marx) | Want release notes only? Click Watch → Custom → Releases (you do not need Watching all activity). |
+| [open-artifacts](https://github.com/openartifactsai/open-artifacts) | [@openartifactsai](https://github.com/openartifactsai) | Open, agent- and model-agnostic artifacts, all saved locally as plain files — edit, comment on, and export slides, UI designs, design systems, whiteboards, sheets, dashboards, docs, and motion. |
 | [open-artifact](https://github.com/JimLiu/open-artifact) | [@JimLiu](https://github.com/JimLiu) | Open, agent- and model-agnostic artifacts, all saved locally as plain files — edit, comment on, and export slides, UI designs, design systems, whiteboards, sheets, dashboards, docs, and motion. |
 | [dsh-drawai](https://github.com/fourzkw/dsh-drawai) | [@fourzkw](https://github.com/fourzkw) | DSH 右侧栏里的可编辑画布 —— 加上让模型直接改图的两个工具 |
 | [dsh-vision-toolkit](https://github.com/Anionex/dsh-vision-toolkit) | [@Anionex](https://github.com/Anionex) | \[dsh]为纯文本模型设计更强大的视觉工具箱：安装免费使用、粘贴图片直接识别、多张图片问答、截图到前端UI 还原等｜DeepSeek Harness-native integration for agent-vision-toolkit: image Q&A, long-screenshot OCR, UI restoration, grounding, pixel diff, Artifacts, and Web UI. |
@@ -331,7 +332,7 @@ Full list with per-package descriptions is in [docs/official-plugins.json](docs/
 | [dsh-echocat-skill-panel](https://github.com/VDERR/dsh-echocat-skill-panel) | [@VDERR](https://github.com/VDERR) | DSH 技能调用审计 + 应用内 skill 管理器 |
 | [dsh-model-router](https://github.com/tianji-qingtian/dsh-model-router) | [@tianji-qingtian](https://github.com/tianji-qingtian) | 模型路由与成本优化器：简单问题 flash 直答、故障自动降级、会话 token/缓存/成本实时面板 \| Model router & cost optimizer for DeepSeek Harness: flash quick-answers for simple questions, failure fallback, live token/cache/cost panel |
 
-Includes 265 plugins, official plugins first; see [docs/plugins.json](docs/plugins.json) for source and update time.
+Includes 266 plugins, official plugins first; see [docs/plugins.json](docs/plugins.json) for source and update time.
 
 <!-- PLUGINS_END -->
 

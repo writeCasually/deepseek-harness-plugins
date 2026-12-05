@@ -1,6 +1,42 @@
 {
-  "updated_at": "2026-12-04T04:20:59.718Z",
+  "updated_at": "2026-12-05T12:00:01.654Z",
   "decisions": [
+    {
+      "id": "openartifactsai/open-artifacts",
+      "verdict": "flagged",
+      "compatibility": {
+        "official": false,
+        "compatible": true,
+        "kind": "code",
+        "reason": "存在 Cordis/DSH 落地标记（cordis.patch.yml/.dsh-plugin/dsh.client 等）"
+      },
+      "findings": [],
+      "privacy_notes": [
+        "读取本地凭据文件（如 .ssh/.aws/.npmrc）",
+        "读取环境变量（可能包含敏感信息）",
+        "访问第三方网络地址（如 example.com）",
+        "读取本地环境配置文件（dotenv .env）"
+      ],
+      "evidence": [],
+      "trust_notes": [
+        "仓库创建不足 30 天（2026-11-17）"
+      ],
+      "reviewed_commit": "bbb86de1227326a7a6db5001e00f3cd3bb810aa9",
+      "review_mode": "full",
+      "scanned_files": 28,
+      "total_files": 5799,
+      "osv": {
+        "status": "ok",
+        "findings": 0
+      },
+      "llm_review": {
+        "status": "skipped",
+        "verdict": "none",
+        "rationale": "未配置 LLM_API_KEY",
+        "error": ""
+      },
+      "reviewed_at": "2026-12-05T12:00:01.654Z"
+    },
     {
       "id": "chenkezhen480/dsh-world",
       "verdict": "blocked",
@@ -64355,32 +64391,6 @@
         "verdict": "none",
         "rationale": "未配置 LLM_API_KEY",
         "error": ""
-      },
-      "reviewed_at": "2026-08-20T11:21:36.540Z"
-    },
-    {
-      "id": "openma-ai/open-managed-agents",
-      "verdict": "skip",
-      "compatibility": {
-        "official": false,
-        "compatible": false,
-        "kind": null,
-        "reason": "未检测到 DSH 插件注册文件（package.json 的 dsh.* manifest）或 DSH/Cordis 代码标记"
-      },
-      "findings": [],
-      "privacy_notes": [],
-      "evidence": [],
-      "trust_notes": [],
-      "reviewed_commit": "92556f718f7423bdda74e769a113d877c7463c9b",
-      "review_mode": "full",
-      "scanned_files": 0,
-      "total_files": 1386,
-      "osv": {
-        "status": "disabled",
-        "findings": 0
-      },
-      "llm_review": {
-        "status": "skipped"
       },
       "reviewed_at": "2026-08-20T11:21:36.540Z"
     }
