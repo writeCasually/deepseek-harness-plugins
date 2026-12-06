@@ -1,6 +1,6 @@
 {
   "schema_version": 6,
-  "generated_at": "2026-12-06T08:46:12.932Z",
+  "generated_at": "2026-12-06T11:58:17.112Z",
   "plugins": [
     {
       "id": "omdsh-dev/dsh-open-in-vscode",
@@ -22774,11 +22774,9 @@
         "zh": "> 前身是 baoyu-design。 本项目由 baoyu-design（旧地址会自动跳转到这里） > 演变而来。baoyu-design 把 claude.ai 风格的 Artifact 类型带到了本地编码 Agent 上，每种类型一个 skill。Open Artifacts > 把它们重做成一套开放、不绑定任何 Agent 的格式：一个本地守护进程（daemon）、一个页面框架、一个 /open-artifacts",
         "en": "> Formerly baoyu-design. This project started as > baoyu-design (the old URL redirects here), which brought claude.ai-style > Artifact types to local coding agents as one skill per type. Open Artifacts rebuilds them as an open, agent-agnostic"
       },
-      "risk_level": "moderate",
+      "risk_level": "high",
       "risk_notes": [
         "读取本地凭据文件（如 .ssh/.aws/.npmrc） @ apps/desktop/src/main.ts",
-        "读取环境变量（可能包含敏感信息） @ apps/desktop/src/main.ts:91",
-        "访问第三方网络地址（如 example.com） @ e2e/fixtures/snapshot-shell/main.tsx:86",
         "读取本地环境配置文件（dotenv .env） @ e2e/lib/cli.mjs"
       ],
       "risk_evidence": [
@@ -22802,12 +22800,7 @@
         }
       ],
       "privacy_risk": true,
-      "privacy_notes": [
-        "读取本地凭据文件（如 .ssh/.aws/.npmrc）",
-        "读取环境变量（可能包含敏感信息）",
-        "访问第三方网络地址（如 example.com）",
-        "读取本地环境配置文件（dotenv .env）"
-      ],
+      "privacy_notes": [],
       "security_notes": [],
       "reviewed_commit": "bbb86de1227326a7a6db5001e00f3cd3bb810aa9",
       "source": "discovered",
