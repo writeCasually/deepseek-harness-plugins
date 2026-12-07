@@ -1,6 +1,105 @@
 {
-  "updated_at": "2026-12-06T11:58:17.112Z",
+  "updated_at": "2026-12-07T13:32:18.559Z",
   "decisions": [
+    {
+      "id": "lijiaqi-AI-Product-Manager/dsh-agent-compare",
+      "verdict": "flagged",
+      "compatibility": {
+        "official": false,
+        "compatible": true,
+        "kind": "dsh-bundle+client",
+        "reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle / dsh.client manifest"
+      },
+      "findings": [
+        "package.json 的 prepack 脚本会在安装/发布时自动执行",
+        "监听键盘输入事件",
+        "监听键盘输入事件",
+        "使用屏幕/画面采集能力",
+        "使用屏幕/画面采集能力",
+        "使用屏幕/画面采集能力",
+        "使用屏幕/画面采集能力"
+      ],
+      "privacy_notes": [
+        "访问第三方网络地址（如 dsh.internal）",
+        "读取浏览器 Cookie/存储（未发现值进入请求，需自行确认不外发）",
+        "访问第三方网络地址（如 w3.org）",
+        "读取本地凭据文件（如 .ssh/.aws/.npmrc）"
+      ],
+      "evidence": [
+        {
+          "rule": "lifecycle-prepack",
+          "severity": "warning",
+          "explanation": "package.json 的 prepack 脚本会在安装/发布时自动执行",
+          "file": "package.json",
+          "line": 0,
+          "snippet": "npm run build"
+        },
+        {
+          "rule": "keylog",
+          "severity": "warning",
+          "explanation": "监听键盘输入事件",
+          "file": "src/client/index.tsx",
+          "line": 1572,
+          "snippet": "document.addEventListener('keydown', onKey)"
+        },
+        {
+          "rule": "keylog",
+          "severity": "warning",
+          "explanation": "监听键盘输入事件",
+          "file": "lib/client.js",
+          "line": 999,
+          "snippet": "`)[0]??t(\"先前验收未完成\")),a.default.createElement(\"div\",{className:\"ac-meta\"},t(\"重试前归档于 \"),Ca(C.recordedAt),\" · \",C.durationMs===void 0?t(\"耗时未知\"):we(C.durationMs),C."
+        },
+        {
+          "rule": "screen-capture",
+          "severity": "warning",
+          "explanation": "使用屏幕/画面采集能力",
+          "file": "lib/core/checks.d.ts",
+          "line": 13,
+          "snippet": "* console errors. A desktop screenshot (and a phone-sized one) is saved."
+        },
+        {
+          "rule": "screen-capture",
+          "severity": "warning",
+          "explanation": "使用屏幕/画面采集能力",
+          "file": "lib/core/checks.js",
+          "line": 339,
+          "snippet": "* console errors. A desktop screenshot (and a phone-sized one) is saved."
+        },
+        {
+          "rule": "screen-capture",
+          "severity": "warning",
+          "explanation": "使用屏幕/画面采集能力",
+          "file": "lib/core/checks.js",
+          "line": 378,
+          "snippet": "await page.screenshot({ path: screenshotFile, fullPage: false });"
+        },
+        {
+          "rule": "screen-capture",
+          "severity": "warning",
+          "explanation": "使用屏幕/画面采集能力",
+          "file": "lib/core/checks.js",
+          "line": 401,
+          "snippet": "await page.screenshot({ path: mobileScreenshot, fullPage: false });"
+        }
+      ],
+      "trust_notes": [],
+      "reviewed_commit": "4f89a2a712a04ff1cfbcc9601a4320af9fe1b537",
+      "review_mode": "full",
+      "scanned_files": 28,
+      "total_files": 413,
+      "osv": {
+        "status": "ok",
+        "findings": 0
+      },
+      "llm_review": {
+        "status": "skipped",
+        "verdict": "none",
+        "rationale": "未配置 LLM_API_KEY",
+        "error": ""
+      },
+      "reviewed_at": "2026-12-07T13:32:18.559Z"
+    },
     {
       "id": "openartifactsai/open-artifacts",
       "verdict": "flagged",
@@ -64357,40 +64456,6 @@
       },
       "llm_review": {
         "status": "skipped"
-      },
-      "reviewed_at": "2026-08-20T11:21:36.540Z"
-    },
-    {
-      "id": "lencx/Minke",
-      "verdict": "blocked",
-      "compatibility": {
-        "official": false,
-        "compatible": true,
-        "kind": "dsh-bundle+client",
-        "reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle / dsh.client manifest"
-      },
-      "findings": [],
-      "privacy_notes": [
-        "读取环境变量（可能包含敏感信息）",
-        "读取本地凭据文件（如 .ssh/.aws/.npmrc）"
-      ],
-      "evidence": [],
-      "trust_notes": [
-        "仓库创建不足 30 天（2026-08-15）"
-      ],
-      "reviewed_commit": "44aa56cd8a43b0628eaf9c598a7afbbd275c2c00",
-      "review_mode": "delta",
-      "scanned_files": 4,
-      "total_files": 251,
-      "osv": {
-        "status": "ok",
-        "findings": 0
-      },
-      "llm_review": {
-        "status": "skipped",
-        "verdict": "none",
-        "rationale": "未配置 LLM_API_KEY",
-        "error": ""
       },
       "reviewed_at": "2026-08-20T11:21:36.540Z"
     }
