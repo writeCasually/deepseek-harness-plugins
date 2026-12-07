@@ -1,6 +1,6 @@
 {
   "schema_version": 6,
-  "generated_at": "2026-12-07T01:08:10.919Z",
+  "generated_at": "2026-12-07T13:32:18.559Z",
   "plugins": [
     {
       "id": "omdsh-dev/dsh-open-in-vscode",
@@ -22806,6 +22806,137 @@
       "source": "discovered",
       "review_status": "flagged",
       "reviewed_at": "2026-12-05T12:00:01.654Z"
+    },
+    {
+      "id": "lijiaqi-AI-Product-Manager/dsh-agent-compare",
+      "name": "dsh-agent-compare",
+      "author": "lijiaqi-AI-Product-Manager",
+      "description": "让同一想法，长出更多实现方案！鲸挑细选 AgentCompare：在 DSH Desktop/Web 主对话中比较 2–4 版回答、文件与网页；中英双语，同步上下文，保留选择理由并审查采用。Compare 2–4 answers, files or live pages in DSH.",
+      "repo_url": "https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare",
+      "homepage": "https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare",
+      "stars": 579,
+      "forks": 24,
+      "open_issues": 9,
+      "watchers": 0,
+      "pushed_at": "2026-12-06T18:58:16Z",
+      "archived": false,
+      "language": "TypeScript",
+      "license": "MIT",
+      "topics": [
+        "ab-testing",
+        "code-comparison",
+        "deepseek-harness",
+        "developer-tools",
+        "dsh",
+        "dsh-plugin",
+        "frontend-tools",
+        "git-worktree",
+        "live-preview",
+        "parallel-agents",
+        "react",
+        "vite",
+        "workflow"
+      ],
+      "category": "plugin",
+      "kind": "dsh-bundle+client",
+      "official": false,
+      "compatibility": "compatible",
+      "compatibility_reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle / dsh.client manifest",
+      "description_i18n": {
+        "zh": "大肥鱼赛马：让同一想法，长出更多实现方案！",
+        "en": "One idea. More ways to bring it to life."
+      },
+      "risk_level": "moderate",
+      "risk_notes": [
+        "package.json 的 prepack 脚本会在安装/发布时自动执行 @ package.json",
+        "监听键盘输入事件 @ src/client/index.tsx:1572",
+        "监听键盘输入事件 @ lib/client.js:999",
+        "使用屏幕/画面采集能力 @ lib/core/checks.d.ts:13",
+        "使用屏幕/画面采集能力 @ lib/core/checks.js:339",
+        "使用屏幕/画面采集能力 @ lib/core/checks.js:378",
+        "使用屏幕/画面采集能力 @ lib/core/checks.js:401",
+        "访问第三方网络地址（如 dsh.internal） @ lib/host/index.js:965",
+        "读取浏览器 Cookie/存储（未发现值进入请求，需自行确认不外发） @ src/client/index.tsx:722",
+        "访问第三方网络地址（如 w3.org） @ lib/client.js:69",
+        "读取本地凭据文件（如 .ssh/.aws/.npmrc） @ lib/core/deps-warm.d.ts"
+      ],
+      "risk_evidence": [
+        {
+          "explanation": "package.json 的 prepack 脚本会在安装/发布时自动执行",
+          "file": "package.json"
+        },
+        {
+          "explanation": "监听键盘输入事件",
+          "file": "src/client/index.tsx",
+          "line": 1572,
+          "confidence": 1
+        },
+        {
+          "explanation": "监听键盘输入事件",
+          "file": "lib/client.js",
+          "line": 999,
+          "confidence": 1
+        },
+        {
+          "explanation": "使用屏幕/画面采集能力",
+          "file": "lib/core/checks.d.ts",
+          "line": 13,
+          "confidence": 1
+        },
+        {
+          "explanation": "使用屏幕/画面采集能力",
+          "file": "lib/core/checks.js",
+          "line": 339,
+          "confidence": 1
+        },
+        {
+          "explanation": "使用屏幕/画面采集能力",
+          "file": "lib/core/checks.js",
+          "line": 378,
+          "confidence": 1
+        },
+        {
+          "explanation": "使用屏幕/画面采集能力",
+          "file": "lib/core/checks.js",
+          "line": 401,
+          "confidence": 1
+        },
+        {
+          "explanation": "访问第三方网络地址（如 dsh.internal）",
+          "file": "lib/host/index.js",
+          "line": 965
+        },
+        {
+          "explanation": "读取浏览器 Cookie/存储（未发现值进入请求，需自行确认不外发）",
+          "file": "src/client/index.tsx",
+          "line": 722
+        },
+        {
+          "explanation": "访问第三方网络地址（如 w3.org）",
+          "file": "lib/client.js",
+          "line": 69
+        },
+        {
+          "explanation": "读取本地凭据文件（如 .ssh/.aws/.npmrc）",
+          "file": "lib/core/deps-warm.d.ts"
+        }
+      ],
+      "privacy_risk": true,
+      "privacy_notes": [
+        "访问第三方网络地址（如 dsh.internal）",
+        "读取浏览器 Cookie/存储（未发现值进入请求，需自行确认不外发）",
+        "访问第三方网络地址（如 w3.org）",
+        "读取本地凭据文件（如 .ssh/.aws/.npmrc）"
+      ],
+      "security_notes": [
+        "package.json 的 prepack 脚本会在安装/发布时自动执行",
+        "监听键盘输入事件",
+        "使用屏幕/画面采集能力"
+      ],
+      "reviewed_commit": "4f89a2a712a04ff1cfbcc9601a4320af9fe1b537",
+      "source": "discovered",
+      "review_status": "flagged",
+      "reviewed_at": "2026-12-07T13:32:18.559Z"
     }
   ]
 }
