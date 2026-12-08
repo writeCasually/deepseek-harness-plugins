@@ -1,6 +1,6 @@
 {
   "schema_version": 6,
-  "generated_at": "2026-12-08T05:38:16.390Z",
+  "generated_at": "2026-12-08T14:29:38.409Z",
   "plugins": [
     {
       "id": "omdsh-dev/dsh-open-in-vscode",
@@ -22846,18 +22846,9 @@
         "zh": "大肥鱼赛马：让同一想法，长出更多实现方案！",
         "en": "One idea. More ways to bring it to life."
       },
-      "risk_level": "moderate",
+      "risk_level": "high",
       "risk_notes": [
         "package.json 的 prepack 脚本会在安装/发布时自动执行 @ package.json",
-        "监听键盘输入事件 @ src/client/index.tsx:1572",
-        "监听键盘输入事件 @ lib/client.js:999",
-        "使用屏幕/画面采集能力 @ lib/core/checks.d.ts:13",
-        "使用屏幕/画面采集能力 @ lib/core/checks.js:339",
-        "使用屏幕/画面采集能力 @ lib/core/checks.js:378",
-        "使用屏幕/画面采集能力 @ lib/core/checks.js:401",
-        "访问第三方网络地址（如 dsh.internal） @ lib/host/index.js:965",
-        "读取浏览器 Cookie/存储（未发现值进入请求，需自行确认不外发） @ src/client/index.tsx:722",
-        "访问第三方网络地址（如 w3.org） @ lib/client.js:69",
         "读取本地凭据文件（如 .ssh/.aws/.npmrc） @ lib/core/deps-warm.d.ts"
       ],
       "risk_evidence": [
@@ -22922,17 +22913,8 @@
         }
       ],
       "privacy_risk": true,
-      "privacy_notes": [
-        "访问第三方网络地址（如 dsh.internal）",
-        "读取浏览器 Cookie/存储（未发现值进入请求，需自行确认不外发）",
-        "访问第三方网络地址（如 w3.org）",
-        "读取本地凭据文件（如 .ssh/.aws/.npmrc）"
-      ],
-      "security_notes": [
-        "package.json 的 prepack 脚本会在安装/发布时自动执行",
-        "监听键盘输入事件",
-        "使用屏幕/画面采集能力"
-      ],
+      "privacy_notes": [],
+      "security_notes": [],
       "reviewed_commit": "4f89a2a712a04ff1cfbcc9601a4320af9fe1b537",
       "source": "discovered",
       "review_status": "flagged",
