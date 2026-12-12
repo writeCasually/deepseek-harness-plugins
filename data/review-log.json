@@ -1,6 +1,119 @@
 {
-  "updated_at": "2026-12-11T19:38:57.612Z",
+  "updated_at": "2026-12-12T18:18:09.447Z",
   "decisions": [
+    {
+      "id": "aureth-labs/dsh-aurabot",
+      "verdict": "flagged",
+      "compatibility": {
+        "official": false,
+        "compatible": true,
+        "kind": "dsh-bundle+client",
+        "reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle / dsh.client manifest"
+      },
+      "findings": [
+        "依赖 cordis 与知名包 ioredis 名称高度相似（编辑距离 2），存在仿冒风险",
+        "存在 Base64 解码行为"
+      ],
+      "privacy_notes": [],
+      "evidence": [
+        {
+          "rule": "typosquat",
+          "severity": "warning",
+          "explanation": "依赖 cordis 与知名包 ioredis 名称高度相似（编辑距离 2），存在仿冒风险",
+          "file": "package.json",
+          "line": 0,
+          "snippet": "cordis"
+        },
+        {
+          "rule": "base64",
+          "severity": "warning",
+          "explanation": "存在 Base64 解码行为",
+          "file": "packages/modules/gif-to-grid/index.ts",
+          "line": 88,
+          "snippet": ": Buffer.from(String(block.data), 'base64')"
+        }
+      ],
+      "trust_notes": [],
+      "reviewed_commit": "a2ff3cde63e6dc544a00d153b7ea2ee868875113",
+      "review_mode": "full",
+      "scanned_files": 28,
+      "total_files": 1484,
+      "osv": {
+        "status": "ok",
+        "findings": 0
+      },
+      "llm_review": {
+        "status": "skipped",
+        "verdict": "none",
+        "rationale": "未配置 LLM_API_KEY",
+        "error": ""
+      },
+      "reviewed_at": "2026-12-12T18:18:09.447Z"
+    },
+    {
+      "id": "Jestions-dev/dsh-download-server",
+      "verdict": "flagged",
+      "compatibility": {
+        "official": false,
+        "compatible": true,
+        "kind": "dsh-bundle",
+        "reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle manifest"
+      },
+      "findings": [
+        "使用 String.fromCharCode 构造字符串（常见于混淆代码）",
+        "存在编码转义字符串（疑似混淆）",
+        "依赖 zod@4.4.3 存在已知漏洞（GHSA-mrhx-c7xc-m3w5）"
+      ],
+      "privacy_notes": [
+        "读取环境变量（可能包含敏感信息）",
+        "访问第三方网络地址（如 bittorrent.org）",
+        "访问第三方网络地址（如 bilibili.com）",
+        "访问第三方网络地址（如 archlinux.org、bilibili.com）",
+        "读取凭据类环境变量并发送到网络，可能泄露密钥"
+      ],
+      "evidence": [
+        {
+          "rule": "char-code",
+          "severity": "warning",
+          "explanation": "使用 String.fromCharCode 构造字符串（常见于混淆代码）",
+          "file": "lib/bt/tracker.js",
+          "line": 302,
+          "snippet": "out += String.fromCharCode(byte)"
+        },
+        {
+          "rule": "hex-encoded",
+          "severity": "warning",
+          "explanation": "存在编码转义字符串（疑似混淆）",
+          "file": "lib/headers.js",
+          "line": 103,
+          "snippet": "if (/[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]/.test(rawValue)) {"
+        },
+        {
+          "rule": "osv-vuln",
+          "severity": "warning",
+          "explanation": "依赖 zod@4.4.3 存在已知漏洞（GHSA-mrhx-c7xc-m3w5）",
+          "file": "<dependencies>",
+          "line": 0,
+          "snippet": "zod@4.4.3"
+        }
+      ],
+      "trust_notes": [],
+      "reviewed_commit": "26aae1135d0ab1e1f467bdcfedcafd7e70a1ca5c",
+      "review_mode": "full",
+      "scanned_files": 28,
+      "total_files": 154,
+      "osv": {
+        "status": "ok",
+        "findings": 1
+      },
+      "llm_review": {
+        "status": "skipped",
+        "verdict": "none",
+        "rationale": "未配置 LLM_API_KEY",
+        "error": ""
+      },
+      "reviewed_at": "2026-12-12T18:18:09.447Z"
+    },
     {
       "id": "lijiaqi-AI-Product-Manager/dsh-agent-compare",
       "verdict": "flagged",
@@ -64305,151 +64418,6 @@
       "review_mode": "full",
       "scanned_files": 0,
       "total_files": 30,
-      "osv": {
-        "status": "disabled",
-        "findings": 0
-      },
-      "llm_review": {
-        "status": "skipped"
-      },
-      "reviewed_at": "2026-08-20T11:21:36.540Z"
-    },
-    {
-      "id": "vlln/whale-girl",
-      "verdict": "blocked",
-      "compatibility": {
-        "official": false,
-        "compatible": true,
-        "kind": "dsh-bundle+client",
-        "reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle / dsh.client manifest"
-      },
-      "findings": [
-        "监听键盘输入事件",
-        "监听键盘输入事件",
-        "存在编码转义字符串（疑似混淆）",
-        "存在编码转义字符串（疑似混淆）",
-        "存在编码转义字符串（疑似混淆）",
-        "存在编码转义字符串（疑似混淆）",
-        "存在编码转义字符串（疑似混淆）",
-        "监听键盘输入事件",
-        "监听键盘输入事件"
-      ],
-      "privacy_notes": [
-        "读取环境变量（可能包含敏感信息）",
-        "读取浏览器 Cookie/存储并发送到网络",
-        "读取环境变量并访问第三方地址，需确认未外发敏感信息（如 dsh.internal）",
-        "访问第三方网络地址（如 dsh.internal）"
-      ],
-      "evidence": [
-        {
-          "rule": "keylog",
-          "severity": "warning",
-          "explanation": "监听键盘输入事件",
-          "file": "lib/client.js",
-          "line": 1086,
-          "snippet": "stage.addEventListener(\"keydown\", (e) => {"
-        },
-        {
-          "rule": "keylog",
-          "severity": "warning",
-          "explanation": "监听键盘输入事件",
-          "file": "lib/client.js",
-          "line": 1099,
-          "snippet": "document.addEventListener(\"keydown\", onKeyDown);"
-        },
-        {
-          "rule": "hex-encoded",
-          "severity": "warning",
-          "explanation": "存在编码转义字符串（疑似混淆）",
-          "file": "lib/client.js",
-          "line": 209,
-          "snippet": "pointer-events: none; /* \\u89C6\\u89C9\\u5C42\\u4E0D\\u62E6\\u4E8B\\u4EF6\\u2014\\u2014\\u4EA4\\u4E92\\u7EDF\\u4E00\\u7531 hitarea\\uFF08\\u8D34\\u5408\\u5185\\u5BB9 bbox\\uFF09\\u"
-        },
-        {
-          "rule": "hex-encoded",
-          "severity": "warning",
-          "explanation": "存在编码转义字符串（疑似混淆）",
-          "file": "lib/client.js",
-          "line": 214,
-          "snippet": "[data-whale-girl] .pet-sprite { pointer-events: none; /* \\u89C6\\u89C9\\u5C42\\uFF1A\\u5B9A\\u4F4D/\\u5C3A\\u5BF8/transform \\u7531 JS \\u5185\\u8054\\uFF08\\u5BBF\\u4E3B\\u5"
-        },
-        {
-          "rule": "hex-encoded",
-          "severity": "warning",
-          "explanation": "存在编码转义字符串（疑似混淆）",
-          "file": "lib/client.js",
-          "line": 216,
-          "snippet": "/* \\u72B6\\u6001\\u5361\\uFF1A\\u9ED8\\u8BA4\\u7F6E\\u4E8E\\u5BA0\\u7269\\u4E0B\\u65B9\\uFF0C\\u95F4\\u8DDD\\u8DB3\\u591F\\uFF08\\u89D2\\u8272 bob \\u6D6E\\u52A8 \\xB14px \\u4E0D\\u89E"
-        },
-        {
-          "rule": "hex-encoded",
-          "severity": "warning",
-          "explanation": "存在编码转义字符串（疑似混淆）",
-          "file": "lib/client.js",
-          "line": 225,
-          "snippet": "[data-whale-girl] .pet-status::after { /* \\u8FDE\\u63A5\\u5C3E\\uFF1A\\u547D\\u4E2D\\u533A\\u8986\\u76D6\\u5BA0\\u7269\\u2194\\u5361\\u7247\\u95F4\\u9699\\uFF0Chover \\u8FDE\\u7E"
-        },
-        {
-          "rule": "hex-encoded",
-          "severity": "warning",
-          "explanation": "存在编码转义字符串（疑似混淆）",
-          "file": "lib/client.js",
-          "line": 243,
-          "snippet": "[data-whale-girl] .pet-status::after { /* \\u8FDE\\u63A5\\u5C3E\\uFF1A\\u547D\\u4E2D\\u533A\\u8986\\u76D6\\u5BA0\\u7269\\u2194\\u5361\\u7247\\u95F4\\u9699\\uFF0Chover \\u8FDE\\u7E"
-        },
-        {
-          "rule": "keylog",
-          "severity": "warning",
-          "explanation": "监听键盘输入事件",
-          "file": "lib/client/index.mjs",
-          "line": 1122,
-          "snippet": "stage.addEventListener('keydown', (e) => {"
-        },
-        {
-          "rule": "keylog",
-          "severity": "warning",
-          "explanation": "监听键盘输入事件",
-          "file": "lib/client/index.mjs",
-          "line": 1135,
-          "snippet": "document.addEventListener('keydown', onKeyDown)"
-        }
-      ],
-      "trust_notes": [
-        "仓库创建不足 30 天（2026-08-10）"
-      ],
-      "reviewed_commit": "e22e1fd918746e610f7bfb1713cef1e57a56f37c",
-      "review_mode": "delta",
-      "scanned_files": 21,
-      "total_files": 221,
-      "osv": {
-        "status": "ok",
-        "findings": 0
-      },
-      "llm_review": {
-        "status": "skipped",
-        "verdict": "none",
-        "rationale": "未配置 LLM_API_KEY",
-        "error": ""
-      },
-      "reviewed_at": "2026-08-20T11:21:36.540Z"
-    },
-    {
-      "id": "SepineTam/mcp-for-stata",
-      "verdict": "skip",
-      "compatibility": {
-        "official": false,
-        "compatible": false,
-        "kind": null,
-        "reason": "未检测到 DSH 插件注册文件（package.json 的 dsh.* manifest）或 DSH/Cordis 代码标记"
-      },
-      "findings": [],
-      "privacy_notes": [],
-      "evidence": [],
-      "trust_notes": [],
-      "reviewed_commit": "e5b25dc90058001c942fb7ef851637c9f5728486",
-      "review_mode": "full",
-      "scanned_files": 0,
-      "total_files": 225,
       "osv": {
         "status": "disabled",
         "findings": 0

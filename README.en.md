@@ -173,6 +173,7 @@ Full list with per-package descriptions is in [docs/official-plugins.json](docs/
 | [oh-story-dsh](https://github.com/worldwonderer/oh-story-dsh) | [@worldwonderer](https://github.com/worldwonderer) | A DSH plugin for novel writing and short-drama production, powered by Oh Story and Drama Skills. |
 | [oh-story-dsh](https://github.com/zenstory-ai/oh-story-dsh) | [@zenstory-ai](https://github.com/zenstory-ai) | A DSH plugin for novel writing and short-drama production, powered by Oh Story and Drama Skills. |
 | [dsh-see-now](https://github.com/SAOS-3624/dsh-see-now) | [@SAOS-3624](https://github.com/SAOS-3624) | 让 AI 实时看见你的屏幕：按变化量筛选帧、多帧拼进一张图，静止画面几乎不花 token |
+| [dsh-aurabot](https://github.com/aureth-labs/dsh-aurabot) | [@aureth-labs](https://github.com/aureth-labs) | 运行在 DeepSeek Harness 上的机器人框架：可以为机器人设定性格和声音，在 QQ、B站等平台和大家聊天。 |
 | [dsh-aurabot-qq](https://github.com/aureth-labs/dsh-aurabot-qq) | [@aureth-labs](https://github.com/aureth-labs) | 让 DeepSeek Harness 里的 AI 以「大肥鱼」住进 QQ：会聊天、发表情、发语音、记事、发空间、刷 B 站、唱歌。功能都是模块，能开关、能自己写，还能从模块市场装更多（SnowLuma / OneBot v11）。 |
 | [movo](https://github.com/himovo/movo) | [@himovo](https://github.com/himovo) | Turn DeepSeek Harness into a self-hosted enterprise Agent platform with knowledge, deep research, content generation, vibe coding, browser automation, governance, and admin controls. |
 | [thoughtdag](https://github.com/chenxiachan/thoughtdag) | [@chenxiachan](https://github.com/chenxiachan) | Your thinking deserves a map: an infinite canvas where LLM conversations grow into an editable thought graph. Wires are the context. |
@@ -198,6 +199,7 @@ Full list with per-package descriptions is in [docs/official-plugins.json](docs/
 | [working-activity](https://github.com/ccch1mneyyy/working-activity) | [@ccch1mneyyy](https://github.com/ccch1mneyyy) | Lively Working-line extension for pi CLI and DSH |
 | [dsh-meme](https://github.com/yyh-001/dsh-meme) | [@yyh-001](https://github.com/yyh-001) | DeepSeek Harness 表情包插件：输入框一键发图、文字 token 斗图、情绪主动发图、AI 自动学图，图库市场一键安装。 · Meme/sticker plugin for DeepSeek Harness: one-click picker in the composer, text-token memes, mood-driven sending, AI learns your images, marketplace packs. |
 | [Avernet](https://github.com/inclusionAI/Avernet) | [@inclusionAI](https://github.com/inclusionAI) | Distributed agent coordination platform where agents live, connect, coordinate, execute, and evolve together. |
+| [dsh-download-server](https://github.com/Jestions-dev/dsh-download-server) | [@Jestions-dev](https://github.com/Jestions-dev) | DLS — DSH Download Server: a global, session-aware, persistent download queue for DeepSeek Harness. |
 | [dsh-plugin-hub](https://github.com/dshplugin/dsh-plugin-hub) | [@dshplugin](https://github.com/dshplugin) | DeepSeek Harness 社区内置插件市场（dsh-plugin）— 搜索插件、下载并安装 10000+ 人工精选社区插件，每日更新、完全免费。内置在 Harness「设置 → 插件中心」，无需离开应用即可浏览、搜索、安装各类 AI 插件。 |
 | [dsh-reverse-skill](https://github.com/dhicoc/dsh-reverse-skill) | [@dhicoc](https://github.com/dhicoc) | Complete reverse-skill (88 SKILL.md) as a DeepSeek Harness (dsh) Cordis plugin — reverse engineering, authorized pentesting and security research skill pack. |
 | [dsh-agent-compare](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare) | [@lijiaqi-AI-Product-Manager](https://github.com/lijiaqi-AI-Product-Manager) | 让同一想法，长出更多实现方案！鲸挑细选 AgentCompare：在 DSH Desktop/Web 主对话中比较 2–4 版回答、文件与网页；中英双语，同步上下文，保留选择理由并审查采用。Compare 2–4 answers, files or live pages in DSH. |
@@ -331,7 +333,7 @@ Full list with per-package descriptions is in [docs/official-plugins.json](docs/
 | [dsh-echocat-skill-panel](https://github.com/VDERR/dsh-echocat-skill-panel) | [@VDERR](https://github.com/VDERR) | DSH 技能调用审计 + 应用内 skill 管理器 |
 | [dsh-model-router](https://github.com/tianji-qingtian/dsh-model-router) | [@tianji-qingtian](https://github.com/tianji-qingtian) | 模型路由与成本优化器：简单问题 flash 直答、故障自动降级、会话 token/缓存/成本实时面板 \| Model router & cost optimizer for DeepSeek Harness: flash quick-answers for simple questions, failure fallback, live token/cache/cost panel |
 
-Includes 265 plugins, official plugins first; see [docs/plugins.json](docs/plugins.json) for source and update time.
+Includes 267 plugins, official plugins first; see [docs/plugins.json](docs/plugins.json) for source and update time.
 
 <!-- PLUGINS_END -->
 

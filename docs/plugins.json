@@ -1,6 +1,6 @@
 {
   "schema_version": 6,
-  "generated_at": "2026-12-12T15:31:40.844Z",
+  "generated_at": "2026-12-12T18:18:09.447Z",
   "plugins": [
     {
       "id": "omdsh-dev/dsh-open-in-vscode",
@@ -22773,6 +22773,165 @@
       "source": "discovered",
       "review_status": "flagged",
       "reviewed_at": "2026-12-07T13:32:18.559Z"
+    },
+    {
+      "id": "aureth-labs/dsh-aurabot",
+      "name": "dsh-aurabot",
+      "author": "aureth-labs",
+      "description": "运行在 DeepSeek Harness 上的机器人框架：可以为机器人设定性格和声音，在 QQ、B站等平台和大家聊天。",
+      "repo_url": "https://github.com/aureth-labs/dsh-aurabot",
+      "homepage": "https://aureth-labs.github.io/dsh-aurabot-qq-docs/",
+      "stars": 853,
+      "forks": 153,
+      "open_issues": 66,
+      "watchers": 0,
+      "pushed_at": "2026-12-12T18:17:23Z",
+      "archived": false,
+      "language": "TypeScript",
+      "license": "MIT",
+      "topics": [
+        "chatbot",
+        "dsh-plugin",
+        "plugin-system",
+        "qq"
+      ],
+      "category": "plugin",
+      "kind": "dsh-bundle+client",
+      "official": false,
+      "compatibility": "compatible",
+      "compatibility_reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle / dsh.client manifest",
+      "description_i18n": {
+        "zh": "AuraBot 是运行在 DeepSeek Harness 上的跨平台聊天机器人框架。你可以为机器人设定性格和声音，让它记住朋友的喜好，在 QQ、Telegram 等平台和大家聊天。",
+        "en": "AuraBot is a cross-platform chatbot framework for DeepSeek Harness. Give your bot a personality and a voice, let it remember what your friends like, and bring it into conversations on QQ, Telegram, and other platforms."
+      },
+      "risk_level": "moderate",
+      "risk_notes": [
+        "依赖 cordis 与知名包 ioredis 名称高度相似（编辑距离 2），存在仿冒风险 @ package.json",
+        "存在 Base64 解码行为 @ packages/modules/gif-to-grid/index.ts:88"
+      ],
+      "risk_evidence": [
+        {
+          "explanation": "依赖 cordis 与知名包 ioredis 名称高度相似（编辑距离 2），存在仿冒风险",
+          "file": "package.json"
+        },
+        {
+          "explanation": "存在 Base64 解码行为",
+          "file": "packages/modules/gif-to-grid/index.ts",
+          "line": 88,
+          "confidence": 1
+        }
+      ],
+      "privacy_risk": false,
+      "privacy_notes": [],
+      "security_notes": [
+        "依赖 cordis 与知名包 ioredis 名称高度相似（编辑距离 2），存在仿冒风险",
+        "存在 Base64 解码行为"
+      ],
+      "reviewed_commit": "a2ff3cde63e6dc544a00d153b7ea2ee868875113",
+      "source": "discovered",
+      "review_status": "flagged",
+      "reviewed_at": "2026-12-12T18:18:09.447Z"
+    },
+    {
+      "id": "Jestions-dev/dsh-download-server",
+      "name": "dsh-download-server",
+      "author": "Jestions-dev",
+      "description": "DLS — DSH Download Server: a global, session-aware, persistent download queue for DeepSeek Harness.",
+      "repo_url": "https://github.com/Jestions-dev/dsh-download-server",
+      "homepage": "https://github.com/Jestions-dev/dsh-download-server",
+      "stars": 605,
+      "forks": 3,
+      "open_issues": 3,
+      "watchers": 0,
+      "pushed_at": "2026-12-12T12:03:38Z",
+      "archived": false,
+      "language": "JavaScript",
+      "license": "MIT",
+      "topics": [
+        "deepseek-harness",
+        "download",
+        "downloader",
+        "dsh",
+        "dsh-plugin",
+        "queue"
+      ],
+      "category": "plugin",
+      "kind": "dsh-bundle",
+      "official": false,
+      "compatibility": "compatible",
+      "compatibility_reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle manifest",
+      "description_i18n": {
+        "zh": "DLS — DSH Download Server 大肥鱼自己的下载服务器插件",
+        "en": "DLS — DSH Download Server A persistent download queue for DeepSeek Harness."
+      },
+      "risk_level": "high",
+      "risk_notes": [
+        "【高风险，请自行审计】读取凭据类环境变量并发送到网络，可能泄露密钥 @ lib/transport.js",
+        "使用 String.fromCharCode 构造字符串（常见于混淆代码） @ lib/bt/tracker.js:302",
+        "存在编码转义字符串（疑似混淆） @ lib/headers.js:103",
+        "依赖 zod@4.4.3 存在已知漏洞（GHSA-mrhx-c7xc-m3w5） @ <dependencies>",
+        "读取环境变量（可能包含敏感信息） @ lib/index.js:106",
+        "访问第三方网络地址（如 bittorrent.org） @ lib/bt/bencode.js:14",
+        "访问第三方网络地址（如 bilibili.com） @ lib/headers.js:5",
+        "访问第三方网络地址（如 archlinux.org、bilibili.com） @ lib/tools.js:213"
+      ],
+      "risk_evidence": [
+        {
+          "explanation": "读取凭据类环境变量并发送到网络，可能泄露密钥",
+          "file": "lib/transport.js"
+        },
+        {
+          "explanation": "使用 String.fromCharCode 构造字符串（常见于混淆代码）",
+          "file": "lib/bt/tracker.js",
+          "line": 302
+        },
+        {
+          "explanation": "存在编码转义字符串（疑似混淆）",
+          "file": "lib/headers.js",
+          "line": 103
+        },
+        {
+          "explanation": "依赖 zod@4.4.3 存在已知漏洞（GHSA-mrhx-c7xc-m3w5）",
+          "file": "<dependencies>"
+        },
+        {
+          "explanation": "读取环境变量（可能包含敏感信息）",
+          "file": "lib/index.js",
+          "line": 106
+        },
+        {
+          "explanation": "访问第三方网络地址（如 bittorrent.org）",
+          "file": "lib/bt/bencode.js",
+          "line": 14
+        },
+        {
+          "explanation": "访问第三方网络地址（如 bilibili.com）",
+          "file": "lib/headers.js",
+          "line": 5
+        },
+        {
+          "explanation": "访问第三方网络地址（如 archlinux.org、bilibili.com）",
+          "file": "lib/tools.js",
+          "line": 213
+        }
+      ],
+      "privacy_risk": true,
+      "privacy_notes": [
+        "读取环境变量（可能包含敏感信息）",
+        "访问第三方网络地址（如 bittorrent.org）",
+        "访问第三方网络地址（如 bilibili.com）",
+        "访问第三方网络地址（如 archlinux.org、bilibili.com）",
+        "读取凭据类环境变量并发送到网络，可能泄露密钥"
+      ],
+      "security_notes": [
+        "使用 String.fromCharCode 构造字符串（常见于混淆代码）",
+        "存在编码转义字符串（疑似混淆）",
+        "依赖 zod@4.4.3 存在已知漏洞（GHSA-mrhx-c7xc-m3w5）"
+      ],
+      "reviewed_commit": "26aae1135d0ab1e1f467bdcfedcafd7e70a1ca5c",
+      "source": "discovered",
+      "review_status": "flagged",
+      "reviewed_at": "2026-12-12T18:18:09.447Z"
     }
   ]
 }
