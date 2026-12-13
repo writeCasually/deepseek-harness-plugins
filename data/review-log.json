@@ -1,6 +1,103 @@
 {
-  "updated_at": "2026-12-12T18:18:09.447Z",
+  "updated_at": "2026-12-13T17:49:29.886Z",
   "decisions": [
+    {
+      "id": "meka-im/google-trends-for-agent",
+      "verdict": "flagged",
+      "compatibility": {
+        "official": false,
+        "compatible": true,
+        "kind": "dsh-bundle+client",
+        "reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle / dsh.client manifest"
+      },
+      "findings": [
+        "package.json 的 prepare 脚本会在安装/发布时自动执行",
+        "通过子进程 shell 执行命令（child_process.exec/execSync）",
+        "通过子进程 shell 执行命令（child_process.exec/execSync）",
+        "通过子进程 shell 执行命令（child_process.exec/execSync）",
+        "通过子进程 shell 执行命令（child_process.exec/execSync）",
+        "依赖 undici@6.21.0 存在已知漏洞（GHSA-2m5v-pch6-74hx, GHSA-2mjp-6q6p-2qxm, GHSA-35p6-xmwp-9g52）"
+      ],
+      "privacy_notes": [
+        "读取环境变量（可能包含敏感信息）",
+        "访问第三方网络地址（如 console.apify.com）",
+        "访问第三方网络地址（如 meka.im）",
+        "访问第三方网络地址（如 api.apify.com）",
+        "读取本地凭据文件（如 .ssh/.aws/.npmrc）",
+        "读取环境变量并访问第三方地址，需确认未外发敏感信息（如 trends.google.ca、trends.google.co.uk、trends.google.com.au）",
+        "访问第三方网络地址（如 trends.google.ca、trends.google.co.uk、trends.google.com.au）",
+        "读取环境变量并访问第三方地址，需确认未外发敏感信息（如 api.apify.com）",
+        "访问第三方网络地址（如 console-backend.apify.com、console.apify.com）"
+      ],
+      "evidence": [
+        {
+          "rule": "lifecycle-prepare",
+          "severity": "warning",
+          "explanation": "package.json 的 prepare 脚本会在安装/发布时自动执行",
+          "file": "package.json",
+          "line": 0,
+          "snippet": "npm run build"
+        },
+        {
+          "rule": "shell-exec",
+          "severity": "warning",
+          "explanation": "通过子进程 shell 执行命令（child_process.exec/execSync）",
+          "file": "scripts/check-package.mjs",
+          "line": 11,
+          "snippet": "const run = (command, args, cwd = temporary) => execFileSync(command, args, {"
+        },
+        {
+          "rule": "shell-exec",
+          "severity": "warning",
+          "explanation": "通过子进程 shell 执行命令（child_process.exec/execSync）",
+          "file": "scripts/test-dsh-compat.mjs",
+          "line": 21,
+          "snippet": "const [packed] = JSON.parse(execFileSync(npm, ['pack', '--json', '--ignore-scripts', '--pack-destination', temporary], {"
+        },
+        {
+          "rule": "shell-exec",
+          "severity": "warning",
+          "explanation": "通过子进程 shell 执行命令（child_process.exec/execSync）",
+          "file": "scripts/test-dsh-compat.mjs",
+          "line": 34,
+          "snippet": "execFileSync(npm, ['install', '--ignore-scripts', '--include=optional', '--no-audit', '--no-fund',"
+        },
+        {
+          "rule": "shell-exec",
+          "severity": "warning",
+          "explanation": "通过子进程 shell 执行命令（child_process.exec/execSync）",
+          "file": "scripts/test-dsh-compat.mjs",
+          "line": 38,
+          "snippet": "const output = execFileSync(process.execPath, [join(root, 'test/compat/host.mjs'), stage], {"
+        },
+        {
+          "rule": "osv-vuln",
+          "severity": "warning",
+          "explanation": "依赖 undici@6.21.0 存在已知漏洞（GHSA-2m5v-pch6-74hx, GHSA-2mjp-6q6p-2qxm, GHSA-35p6-xmwp-9g52）",
+          "file": "<dependencies>",
+          "line": 0,
+          "snippet": "undici@6.21.0"
+        }
+      ],
+      "trust_notes": [
+        "仓库创建不足 30 天（2026-11-25）"
+      ],
+      "reviewed_commit": "2ec04637cff7e8a46e451011b037b259b49b048d",
+      "review_mode": "full",
+      "scanned_files": 28,
+      "total_files": 290,
+      "osv": {
+        "status": "ok",
+        "findings": 1
+      },
+      "llm_review": {
+        "status": "skipped",
+        "verdict": "none",
+        "rationale": "未配置 LLM_API_KEY",
+        "error": ""
+      },
+      "reviewed_at": "2026-12-13T17:49:29.886Z"
+    },
     {
       "id": "aureth-labs/dsh-aurabot",
       "verdict": "flagged",
@@ -64398,32 +64495,6 @@
         "verdict": "none",
         "rationale": "未配置 LLM_API_KEY",
         "error": ""
-      },
-      "reviewed_at": "2026-08-20T11:21:36.540Z"
-    },
-    {
-      "id": "bruc3van/awesome-dsh-plugin",
-      "verdict": "skip",
-      "compatibility": {
-        "official": false,
-        "compatible": false,
-        "kind": null,
-        "reason": "未检测到 DSH 插件注册文件（package.json 的 dsh.* manifest）或 DSH/Cordis 代码标记"
-      },
-      "findings": [],
-      "privacy_notes": [],
-      "evidence": [],
-      "trust_notes": [],
-      "reviewed_commit": "de02716820752bae0efeac29448f0132249455ef",
-      "review_mode": "full",
-      "scanned_files": 0,
-      "total_files": 30,
-      "osv": {
-        "status": "disabled",
-        "findings": 0
-      },
-      "llm_review": {
-        "status": "skipped"
       },
       "reviewed_at": "2026-08-20T11:21:36.540Z"
     }
