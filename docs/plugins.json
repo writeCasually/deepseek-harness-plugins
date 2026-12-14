@@ -1,6 +1,6 @@
 {
   "schema_version": 6,
-  "generated_at": "2026-12-14T10:38:48.581Z",
+  "generated_at": "2026-12-14T19:21:56.041Z",
   "plugins": [
     {
       "id": "omdsh-dev/dsh-open-in-vscode",
@@ -22955,23 +22955,11 @@
         "zh": "直接用本机 IP 一行命令免费运行（$0 不限次数，无需注册账号，同时原生支持自接 HTTPS_PROXY / HTTP_PROXY 代理）：",
         "en": "Run immediately with npx on your own local IP ($0 unlimited — also honors your own HTTPS_PROXY / HTTP_PROXY with zero quota cap):"
       },
-      "risk_level": "moderate",
+      "risk_level": "high",
       "risk_notes": [
         "package.json 的 prepare 脚本会在安装/发布时自动执行 @ package.json",
-        "通过子进程 shell 执行命令（child_process.exec/execSync） @ scripts/check-package.mjs:11",
-        "通过子进程 shell 执行命令（child_process.exec/execSync） @ scripts/test-dsh-compat.mjs:21",
-        "通过子进程 shell 执行命令（child_process.exec/execSync） @ scripts/test-dsh-compat.mjs:34",
-        "通过子进程 shell 执行命令（child_process.exec/execSync） @ scripts/test-dsh-compat.mjs:38",
         "依赖 undici@6.21.0 存在已知漏洞（GHSA-2m5v-pch6-74hx, GHSA-2mjp-6q6p-2qxm, GHSA-35p6-xmwp-9g52） @ <dependencies>",
-        "读取环境变量（可能包含敏感信息） @ src/cli.ts:122",
-        "访问第三方网络地址（如 console.apify.com） @ src/client/index.tsx:69",
-        "访问第三方网络地址（如 meka.im） @ package.json:133",
-        "访问第三方网络地址（如 api.apify.com） @ scripts/apify-health.mjs:3",
-        "读取本地凭据文件（如 .ssh/.aws/.npmrc） @ scripts/test-dsh-compat.mjs",
-        "读取环境变量并访问第三方地址，需确认未外发敏感信息（如 trends.google.ca、trends.google.co.uk、trends.google.com.au） @ src/actor-proxy.ts:259",
-        "访问第三方网络地址（如 trends.google.ca、trends.google.co.uk、trends.google.com.au） @ src/actor-proxy.ts:12",
-        "读取环境变量并访问第三方地址，需确认未外发敏感信息（如 api.apify.com） @ src/apify-actor.ts:64",
-        "访问第三方网络地址（如 console-backend.apify.com、console.apify.com） @ src/apify-oauth.ts:14"
+        "读取本地凭据文件（如 .ssh/.aws/.npmrc） @ scripts/test-dsh-compat.mjs"
       ],
       "risk_evidence": [
         {
@@ -23052,22 +23040,8 @@
         }
       ],
       "privacy_risk": true,
-      "privacy_notes": [
-        "读取环境变量（可能包含敏感信息）",
-        "访问第三方网络地址（如 console.apify.com）",
-        "访问第三方网络地址（如 meka.im）",
-        "访问第三方网络地址（如 api.apify.com）",
-        "读取本地凭据文件（如 .ssh/.aws/.npmrc）",
-        "读取环境变量并访问第三方地址，需确认未外发敏感信息（如 trends.google.ca、trends.google.co.uk、trends.google.com.au）",
-        "访问第三方网络地址（如 trends.google.ca、trends.google.co.uk、trends.google.com.au）",
-        "读取环境变量并访问第三方地址，需确认未外发敏感信息（如 api.apify.com）",
-        "访问第三方网络地址（如 console-backend.apify.com、console.apify.com）"
-      ],
-      "security_notes": [
-        "package.json 的 prepare 脚本会在安装/发布时自动执行",
-        "通过子进程 shell 执行命令（child_process.exec/execSync）",
-        "依赖 undici@6.21.0 存在已知漏洞（GHSA-2m5v-pch6-74hx, GHSA-2mjp-6q6p-2qxm, GHSA-35p6-xmwp-9g52）"
-      ],
+      "privacy_notes": [],
+      "security_notes": [],
       "reviewed_commit": "2ec04637cff7e8a46e451011b037b259b49b048d",
       "source": "discovered",
       "review_status": "flagged",
