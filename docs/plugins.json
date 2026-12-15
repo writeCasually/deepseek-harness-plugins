@@ -1,6 +1,6 @@
 {
   "schema_version": 6,
-  "generated_at": "2026-12-15T08:31:37.410Z",
+  "generated_at": "2026-12-15T23:11:45.634Z",
   "plugins": [
     {
       "id": "omdsh-dev/dsh-open-in-vscode",
