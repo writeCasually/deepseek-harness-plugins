@@ -1,6 +1,98 @@
 {
-  "updated_at": "2026-12-16T14:26:25.659Z",
+  "updated_at": "2026-12-17T09:54:55.399Z",
   "decisions": [
+    {
+      "id": "nexu-io/opentv",
+      "verdict": "blocked",
+      "compatibility": {
+        "official": false,
+        "compatible": true,
+        "kind": "dsh-client",
+        "reason": "存在 DSH 插件注册文件：package.json 声明 dsh.client manifest"
+      },
+      "findings": [
+        "存在 Base64 解码行为",
+        "存在 Base64 解码行为",
+        "通过子进程 shell 执行命令（child_process.exec/execSync）",
+        "通过子进程 shell 执行命令（child_process.exec/execSync）",
+        "通过子进程 shell 执行命令（child_process.exec/execSync）",
+        "依赖 react-router@8.5.0 存在已知漏洞（GHSA-2rq8-3rm6-2w8f, GHSA-qhgm-jj2j-75wj）"
+      ],
+      "privacy_notes": [
+        "读取环境变量（可能包含敏感信息）",
+        "读取本地凭据文件（如 .ssh/.aws/.npmrc）",
+        "读取环境变量并访问第三方地址，需确认未外发敏感信息（如 opendesign.tv、studio.example）",
+        "访问第三方网络地址（如 opendesign.tv、studio.example）"
+      ],
+      "evidence": [
+        {
+          "rule": "base64",
+          "severity": "warning",
+          "explanation": "存在 Base64 解码行为",
+          "file": "server/index.ts",
+          "line": 1330,
+          "snippet": "buffer = Buffer.from(dataUriMatch[2], 'base64');"
+        },
+        {
+          "rule": "base64",
+          "severity": "warning",
+          "explanation": "存在 Base64 解码行为",
+          "file": "server/index.ts",
+          "line": 1333,
+          "snippet": "buffer = Buffer.from(b64Raw, 'base64');"
+        },
+        {
+          "rule": "shell-exec",
+          "severity": "critical",
+          "explanation": "通过子进程 shell 执行命令（child_process.exec/execSync）",
+          "file": "desktop/e2e/install.mjs",
+          "line": 24,
+          "snippet": "execFileSync('pwsh', ['-NoProfile', '-File', join(desktop, 'e2e/windows.ps1'), action,"
+        },
+        {
+          "rule": "shell-exec",
+          "severity": "critical",
+          "explanation": "通过子进程 shell 执行命令（child_process.exec/execSync）",
+          "file": "desktop/e2e/install.mjs",
+          "line": 35,
+          "snippet": "execFileSync('hdiutil', ['attach', '-readonly', '-nobrowse', '-mountpoint', mount, installer]);"
+        },
+        {
+          "rule": "shell-exec",
+          "severity": "critical",
+          "explanation": "通过子进程 shell 执行命令（child_process.exec/execSync）",
+          "file": "desktop/e2e/install.mjs",
+          "line": 38,
+          "snippet": "execFileSync('ditto', [join(mount, 'OpenDesign TV.app'), root]);"
+        },
+        {
+          "rule": "osv-vuln",
+          "severity": "warning",
+          "explanation": "依赖 react-router@8.5.0 存在已知漏洞（GHSA-2rq8-3rm6-2w8f, GHSA-qhgm-jj2j-75wj）",
+          "file": "<dependencies>",
+          "line": 0,
+          "snippet": "react-router@8.5.0"
+        }
+      ],
+      "trust_notes": [
+        "仓库创建不足 30 天（2026-12-14）"
+      ],
+      "reviewed_commit": "d208b4515839cd8e6d3043dbf31de5aed2d0105a",
+      "review_mode": "full",
+      "scanned_files": 17,
+      "total_files": 1417,
+      "osv": {
+        "status": "ok",
+        "findings": 1
+      },
+      "llm_review": {
+        "status": "skipped",
+        "verdict": "none",
+        "rationale": "未配置 LLM_API_KEY",
+        "error": ""
+      },
+      "reviewed_at": "2026-12-17T09:54:55.399Z"
+    },
     {
       "id": "meka-im/google-trends-for-agent",
       "verdict": "flagged",
@@ -64431,61 +64523,6 @@
       "review_mode": "full",
       "scanned_files": 7,
       "total_files": 583,
-      "osv": {
-        "status": "ok",
-        "findings": 0
-      },
-      "llm_review": {
-        "status": "skipped",
-        "verdict": "none",
-        "rationale": "未配置 LLM_API_KEY",
-        "error": ""
-      },
-      "reviewed_at": "2026-08-20T11:21:36.540Z"
-    },
-    {
-      "id": "hust-open-atom-club/oh-dsh",
-      "verdict": "flagged",
-      "compatibility": {
-        "official": false,
-        "compatible": true,
-        "kind": "dsh-bundle+client",
-        "reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle / dsh.client manifest"
-      },
-      "findings": [
-        "存在 Base64 解码行为",
-        "存在疑似混淆内容（长 Base64 块）"
-      ],
-      "privacy_notes": [
-        "读取环境变量（可能包含敏感信息）",
-        "访问第三方网络地址（如 oh-dsh-preview.internal）",
-        "访问第三方网络地址（如 open.bigmodel.cn）"
-      ],
-      "evidence": [
-        {
-          "rule": "base64",
-          "severity": "warning",
-          "explanation": "存在 Base64 解码行为",
-          "file": "scripts/smoke-client.cjs",
-          "line": 143,
-          "snippet": "const binary = atob(encoded)"
-        },
-        {
-          "rule": "obfuscation",
-          "severity": "warning",
-          "explanation": "存在疑似混淆内容（长 Base64 块）",
-          "file": "scripts/smoke-client.cjs",
-          "line": 142,
-          "snippet": "const encoded = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII='"
-        }
-      ],
-      "trust_notes": [
-        "仓库创建不足 30 天（2026-08-11）"
-      ],
-      "reviewed_commit": "30cf777e9142c7b4833db9324f4f637b69ecc1ac",
-      "review_mode": "delta",
-      "scanned_files": 71,
-      "total_files": 2389,
       "osv": {
         "status": "ok",
         "findings": 0
