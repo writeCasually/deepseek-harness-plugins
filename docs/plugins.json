@@ -1,6 +1,6 @@
 {
   "schema_version": 6,
-  "generated_at": "2026-12-20T06:09:04.566Z",
+  "generated_at": "2026-12-20T09:25:58.248Z",
   "plugins": [
     {
       "id": "omdsh-dev/dsh-open-in-vscode",
@@ -22956,6 +22956,74 @@
       "source": "discovered",
       "review_status": "flagged",
       "reviewed_at": "2026-12-13T17:49:29.886Z"
+    },
+    {
+      "id": "ZSeven-W/op-studio",
+      "name": "op-studio",
+      "author": "ZSeven-W",
+      "description": "OP Studio (formerly OpenPencil) is an open-source AI-native editor for vector design, prototypes and editable 3D scenes. Built with Rust and Jian, with a built-in MCP server and GLB export.",
+      "repo_url": "https://github.com/ZSeven-W/op-studio",
+      "homepage": "https://op.zseven.tech",
+      "stars": 7671,
+      "forks": 667,
+      "open_issues": 17,
+      "watchers": 0,
+      "pushed_at": "2026-12-20T09:25:53Z",
+      "archived": false,
+      "language": "Rust",
+      "license": "MIT",
+      "topics": [
+        "agent",
+        "agent-team",
+        "ai",
+        "claude",
+        "claude-code",
+        "codex",
+        "dsh-plugin",
+        "fimga",
+        "flutter",
+        "mcp",
+        "opencode",
+        "openpencil",
+        "pencil",
+        "react",
+        "react-native",
+        "rust",
+        "skill",
+        "ui",
+        "vibecoding",
+        "vibedesign"
+      ],
+      "category": "plugin",
+      "kind": "code",
+      "official": false,
+      "compatibility": "compatible",
+      "compatibility_reason": "存在 Cordis/DSH 落地标记（cordis.patch.yml/.dsh-plugin/dsh.client 等）",
+      "description_i18n": {
+        "zh": "OpenPencil 现已更名为 OP Studio，已有的 .op 文件可以继续打开。",
+        "en": "OP Studio is the new name for OpenPencil. Open your existing .op files as usual."
+      },
+      "risk_level": "moderate",
+      "risk_notes": [
+        "监听键盘输入事件 @ packages/op-dsh/src/client/index.tsx:763"
+      ],
+      "risk_evidence": [
+        {
+          "explanation": "监听键盘输入事件",
+          "file": "packages/op-dsh/src/client/index.tsx",
+          "line": 763,
+          "confidence": 1
+        }
+      ],
+      "privacy_risk": false,
+      "privacy_notes": [],
+      "security_notes": [
+        "监听键盘输入事件"
+      ],
+      "reviewed_commit": "1ae52226fe5cd0dbe937644625fb59b2279743e6",
+      "source": "discovered",
+      "review_status": "flagged",
+      "reviewed_at": "2026-12-20T09:25:58.248Z"
     }
   ]
 }
