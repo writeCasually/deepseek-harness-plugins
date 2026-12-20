@@ -1,6 +1,46 @@
 {
-  "updated_at": "2026-12-19T09:16:08.150Z",
+  "updated_at": "2026-12-20T09:25:58.248Z",
   "decisions": [
+    {
+      "id": "ZSeven-W/op-studio",
+      "verdict": "flagged",
+      "compatibility": {
+        "official": false,
+        "compatible": true,
+        "kind": "code",
+        "reason": "存在 Cordis/DSH 落地标记（cordis.patch.yml/.dsh-plugin/dsh.client 等）"
+      },
+      "findings": [
+        "监听键盘输入事件"
+      ],
+      "privacy_notes": [],
+      "evidence": [
+        {
+          "rule": "keylog",
+          "severity": "warning",
+          "explanation": "监听键盘输入事件",
+          "file": "packages/op-dsh/src/client/index.tsx",
+          "line": 763,
+          "snippet": "window.addEventListener('keydown', onKeyDown)"
+        }
+      ],
+      "trust_notes": [],
+      "reviewed_commit": "1ae52226fe5cd0dbe937644625fb59b2279743e6",
+      "review_mode": "full",
+      "scanned_files": 28,
+      "total_files": 7331,
+      "osv": {
+        "status": "skipped",
+        "findings": 0
+      },
+      "llm_review": {
+        "status": "skipped",
+        "verdict": "none",
+        "rationale": "未配置 LLM_API_KEY",
+        "error": ""
+      },
+      "reviewed_at": "2026-12-20T09:25:58.248Z"
+    },
     {
       "id": "nexu-io/opentv",
       "verdict": "blocked",
@@ -64474,55 +64514,6 @@
       "review_mode": "delta",
       "scanned_files": 7,
       "total_files": 35,
-      "osv": {
-        "status": "ok",
-        "findings": 0
-      },
-      "llm_review": {
-        "status": "skipped",
-        "verdict": "none",
-        "rationale": "未配置 LLM_API_KEY",
-        "error": ""
-      },
-      "reviewed_at": "2026-08-20T11:21:36.540Z"
-    },
-    {
-      "id": "zhoushoujianwork/easyeda-agent",
-      "verdict": "blocked",
-      "compatibility": {
-        "official": false,
-        "compatible": true,
-        "kind": "dsh-bundle",
-        "reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle manifest"
-      },
-      "findings": [
-        "建立 WebSocket 外联连接",
-        "存在 Base64 解码行为"
-      ],
-      "privacy_notes": [],
-      "evidence": [
-        {
-          "rule": "websocket-exfil",
-          "severity": "critical",
-          "explanation": "建立 WebSocket 外联连接",
-          "file": "extension/scripts/hot-reload-inject.js",
-          "line": 23,
-          "snippet": "const ws = new WebSocket(`ws://127.0.0.1:${PORT}`);"
-        },
-        {
-          "rule": "base64",
-          "severity": "warning",
-          "explanation": "存在 Base64 解码行为",
-          "file": "extension/scripts/hot-reload-inject.js",
-          "line": 36,
-          "snippet": "const bin = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));"
-        }
-      ],
-      "trust_notes": [],
-      "reviewed_commit": "84bbc02ecea21f4ea6fb3aaac2ab245a913ffe62",
-      "review_mode": "full",
-      "scanned_files": 7,
-      "total_files": 583,
       "osv": {
         "status": "ok",
         "findings": 0
