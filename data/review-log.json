@@ -1,6 +1,125 @@
 {
-  "updated_at": "2026-12-20T09:25:58.248Z",
+  "updated_at": "2026-12-21T10:39:23.712Z",
   "decisions": [
+    {
+      "id": "dream-num/officelab",
+      "verdict": "flagged",
+      "compatibility": {
+        "official": false,
+        "compatible": true,
+        "kind": "dsh-bundle+client",
+        "reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle / dsh.client manifest"
+      },
+      "findings": [
+        "依赖 @modelcontextprotocol/server 与知名包 semver 名称高度相似（编辑距离 1），存在仿冒风险",
+        "依赖 semver@7.8.5 存在已知漏洞（GHSA-rfgr-cjwv-66j6）",
+        "依赖 zod@4.4.3 存在已知漏洞（GHSA-mrhx-c7xc-m3w5）"
+      ],
+      "privacy_notes": [
+        "读取环境变量（可能包含敏感信息）"
+      ],
+      "evidence": [
+        {
+          "rule": "typosquat",
+          "severity": "warning",
+          "explanation": "依赖 @modelcontextprotocol/server 与知名包 semver 名称高度相似（编辑距离 1），存在仿冒风险",
+          "file": "package.json#4",
+          "line": 0,
+          "snippet": "@modelcontextprotocol/server"
+        },
+        {
+          "rule": "osv-vuln",
+          "severity": "warning",
+          "explanation": "依赖 semver@7.8.5 存在已知漏洞（GHSA-rfgr-cjwv-66j6）",
+          "file": "<dependencies>",
+          "line": 0,
+          "snippet": "semver@7.8.5"
+        },
+        {
+          "rule": "osv-vuln",
+          "severity": "warning",
+          "explanation": "依赖 zod@4.4.3 存在已知漏洞（GHSA-mrhx-c7xc-m3w5）",
+          "file": "<dependencies>",
+          "line": 0,
+          "snippet": "zod@4.4.3"
+        }
+      ],
+      "trust_notes": [],
+      "reviewed_commit": "e1281ad2ddd6961986559c0a1d0ee0aeb171f914",
+      "review_mode": "full",
+      "scanned_files": 28,
+      "total_files": 2966,
+      "osv": {
+        "status": "ok",
+        "findings": 2
+      },
+      "llm_review": {
+        "status": "skipped",
+        "verdict": "none",
+        "rationale": "未配置 LLM_API_KEY",
+        "error": ""
+      },
+      "reviewed_at": "2026-12-21T10:39:23.712Z"
+    },
+    {
+      "id": "modelgo/dsh-modelgo-provider",
+      "verdict": "flagged",
+      "compatibility": {
+        "official": false,
+        "compatible": true,
+        "kind": "dsh-bundle+client",
+        "reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle / dsh.client manifest"
+      },
+      "findings": [
+        "存在 Base64 解码行为",
+        "通过子进程 shell 执行命令（child_process.exec/execSync）"
+      ],
+      "privacy_notes": [
+        "访问第三方网络地址（如 modelgo.ai）",
+        "访问第三方网络地址（如 api.modelgo.ai、modelgo-web-api.modelgo.ai）",
+        "访问第三方网络地址（如 api.modelgo.ai、modelgo.ai）",
+        "访问第三方网络地址（如 api.modelgo.ai）",
+        "读取环境变量并访问第三方地址，需确认未外发敏感信息（如 mock）",
+        "访问第三方网络地址（如 mock）",
+        "读取环境变量（可能包含敏感信息）",
+        "访问第三方网络地址（如 api.modelgo.ai、api.modelgo.ai.、modelgo.ai、w3.org）",
+        "访问第三方网络地址（如 api.modelgo.ai、dsh.local、mock、modelgo-web-api.modelgo.ai）"
+      ],
+      "evidence": [
+        {
+          "rule": "base64",
+          "severity": "warning",
+          "explanation": "存在 Base64 解码行为",
+          "file": "lib/images.js",
+          "line": 171,
+          "snippet": "? Buffer.from(item.b64_json, 'base64')"
+        },
+        {
+          "rule": "shell-exec",
+          "severity": "warning",
+          "explanation": "通过子进程 shell 执行命令（child_process.exec/execSync）",
+          "file": "scripts/check-dsh-range.mjs",
+          "line": 27,
+          "snippet": "const npmRoot = execFileSync('npm', ['root', '--global'], { encoding: 'utf8' }).trim();"
+        }
+      ],
+      "trust_notes": [],
+      "reviewed_commit": "34136fd2a00f50f6a6edd2387feaad87e4b00bb8",
+      "review_mode": "full",
+      "scanned_files": 28,
+      "total_files": 90,
+      "osv": {
+        "status": "ok",
+        "findings": 0
+      },
+      "llm_review": {
+        "status": "skipped",
+        "verdict": "none",
+        "rationale": "未配置 LLM_API_KEY",
+        "error": ""
+      },
+      "reviewed_at": "2026-12-21T10:39:23.712Z"
+    },
     {
       "id": "ZSeven-W/op-studio",
       "verdict": "flagged",
@@ -64265,257 +64384,6 @@
       "total_files": 750,
       "osv": {
         "status": "skipped",
-        "findings": 0
-      },
-      "llm_review": {
-        "status": "skipped",
-        "verdict": "none",
-        "rationale": "未配置 LLM_API_KEY",
-        "error": ""
-      },
-      "reviewed_at": "2026-08-20T11:21:36.540Z"
-    },
-    {
-      "id": "omdsh-dev/dsh-genui",
-      "verdict": "blocked",
-      "compatibility": {
-        "official": false,
-        "compatible": true,
-        "kind": "dsh-bundle+client",
-        "reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle / dsh.client manifest"
-      },
-      "findings": [
-        "package.json 的 prepack 脚本会在安装/发布时自动执行",
-        "依赖 @deepseek-ai/cordis 与知名包 ioredis 名称高度相似（编辑距离 2），存在仿冒风险",
-        "存在编码转义字符串（疑似混淆）",
-        "监听键盘输入事件",
-        "监听键盘输入事件",
-        "使用 String.fromCharCode 构造字符串（常见于混淆代码）",
-        "使用 String.fromCharCode 构造字符串（常见于混淆代码）"
-      ],
-      "privacy_notes": [
-        "访问第三方网络地址（如 attacker、x）",
-        "读取浏览器 Cookie/存储并发送到网络",
-        "访问第三方网络地址（如 react.dev、reactjs.org、w3.org）",
-        "访问第三方网络地址（如 attacker）",
-        "访问第三方网络地址（如 x）",
-        "访问第三方网络地址（如 cdn.example.com、evil.example）",
-        "访问第三方网络地址（如 cdn.example.com）"
-      ],
-      "evidence": [
-        {
-          "rule": "lifecycle-prepack",
-          "severity": "warning",
-          "explanation": "package.json 的 prepack 脚本会在安装/发布时自动执行",
-          "file": "package.json",
-          "line": 0,
-          "snippet": "node scripts/prepack.mjs"
-        },
-        {
-          "rule": "typosquat",
-          "severity": "warning",
-          "explanation": "依赖 @deepseek-ai/cordis 与知名包 ioredis 名称高度相似（编辑距离 2），存在仿冒风险",
-          "file": "package.json",
-          "line": 0,
-          "snippet": "@deepseek-ai/cordis"
-        },
-        {
-          "rule": "hex-encoded",
-          "severity": "warning",
-          "explanation": "存在编码转义字符串（疑似混淆）",
-          "file": "lib/types/plugin/index.d.ts",
-          "line": 19,
-          "snippet": "export declare const GENUI_SECTION_TEXT = \"You can render interactive UI components INSIDE your reply \\u2014 between paragraphs \\u2014 by emitting a fenced bloc"
-        },
-        {
-          "rule": "keylog",
-          "severity": "warning",
-          "explanation": "监听键盘输入事件",
-          "file": "site/assets/index-Fapb4wH9.js",
-          "line": 275,
-          "snippet": "root.render(<App />);`),t.unstable_strictMode===!0&&(n=!0),t.identifierPrefix!==void 0&&(o=t.identifierPrefix),t.onUncaughtError!==void 0&&(a=t.onUncaughtError)"
-        },
-        {
-          "rule": "keylog",
-          "severity": "warning",
-          "explanation": "监听键盘输入事件",
-          "file": "site/assets/index-Fapb4wH9.js",
-          "line": 288,
-          "snippet": "<%s key={someKey} {...props} />`,P,ie,Ce,ie),we[ie+P]=!0)}if(ie=null,$!==void 0&&(u($),ie=\"\"+$),b(F)&&(u(F.key),ie=\"\"+F.key),\"key\"in F){$={};for(var tt in F)tt!"
-        },
-        {
-          "rule": "char-code",
-          "severity": "warning",
-          "explanation": "使用 String.fromCharCode 构造字符串（常见于混淆代码）",
-          "file": "site/assets/index-Fapb4wH9.js",
-          "line": 116,
-          "snippet": "This will cause a hydration error.%s`,t,n),!1}function jr(e,t){if(t){var n=e.firstChild;if(n&&n===e.lastChild&&n.nodeType===3){n.nodeValue=t;return}}e.textConte"
-        },
-        {
-          "rule": "char-code",
-          "severity": "warning",
-          "explanation": "使用 String.fromCharCode 构造字符串（常见于混淆代码）",
-          "file": "site/assets/index-Fapb4wH9.js",
-          "line": 229,
-          "snippet": "Check the render method of %s.`,W(jn)||\"Unknown\")),o=Za(t),o.payload={element:n},l=l===void 0?null:l,l!==null&&(typeof l!=\"function\"&&console.error(\"Expected th"
-        }
-      ],
-      "trust_notes": [
-        "仓库创建不足 30 天（2026-08-13）"
-      ],
-      "reviewed_commit": "35e74479eb1b7dadbc7c8732ed22659e2b90f930",
-      "review_mode": "delta",
-      "scanned_files": 28,
-      "total_files": 153,
-      "osv": {
-        "status": "ok",
-        "findings": 0
-      },
-      "llm_review": {
-        "status": "skipped",
-        "verdict": "none",
-        "rationale": "未配置 LLM_API_KEY",
-        "error": ""
-      },
-      "reviewed_at": "2026-08-20T11:21:36.540Z"
-    },
-    {
-      "id": "shaobeichen/dsh-pocket",
-      "verdict": "blocked",
-      "compatibility": {
-        "official": false,
-        "compatible": true,
-        "kind": "dsh-bundle+client",
-        "reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle / dsh.client manifest"
-      },
-      "findings": [
-        "依赖 @deepseek-ai/cordis 与知名包 ioredis 名称高度相似（编辑距离 2），存在仿冒风险",
-        "监听键盘输入事件",
-        "存在编码转义字符串（疑似混淆）",
-        "存在编码转义字符串（疑似混淆）",
-        "存在编码转义字符串（疑似混淆）",
-        "存在编码转义字符串（疑似混淆）",
-        "存在编码转义字符串（疑似混淆）",
-        "存在编码转义字符串（疑似混淆）",
-        "存在编码转义字符串（疑似混淆）",
-        "存在编码转义字符串（疑似混淆）",
-        "存在编码转义字符串（疑似混淆）",
-        "通过子进程 shell 执行命令（child_process.exec/execSync）"
-      ],
-      "privacy_notes": [
-        "读取浏览器 Cookie/存储并发送到网络",
-        "读取环境变量（可能包含敏感信息）",
-        "访问第三方网络地址（如 x）",
-        "读取环境变量并访问第三方地址，需确认未外发敏感信息（如 gh-proxy.com、gh.ddlc.top、ghproxy.net、mirrors.tuna.tsinghua.edu.cn）",
-        "访问第三方网络地址（如 gh-proxy.com、gh.ddlc.top、ghproxy.net、mirrors.tuna.tsinghua.edu.cn）"
-      ],
-      "evidence": [
-        {
-          "rule": "typosquat",
-          "severity": "warning",
-          "explanation": "依赖 @deepseek-ai/cordis 与知名包 ioredis 名称高度相似（编辑距离 2），存在仿冒风险",
-          "file": "package.json",
-          "line": 0,
-          "snippet": "@deepseek-ai/cordis"
-        },
-        {
-          "rule": "keylog",
-          "severity": "warning",
-          "explanation": "监听键盘输入事件",
-          "file": "client/client.js",
-          "line": 190,
-          "snippet": "document.addEventListener(\"keydown\", onKeyDown, true);"
-        },
-        {
-          "rule": "hex-encoded",
-          "severity": "warning",
-          "explanation": "存在编码转义字符串（疑似混淆）",
-          "file": "client/client.js",
-          "line": 431,
-          "snippet": "/* \\u4E3B\\u5185\\u5BB9\\u5217\\uFF08\\u7B2C 2 \\u4E2A\\u7F51\\u683C\\u5B50\\u5143\\u7D20\\uFF09\\u5728\\u5B98\\u65B9\\u6837\\u5F0F\\u91CC\\u6709\\u663E\\u5F0F grid-column: 2\\u2014\\"
-        },
-        {
-          "rule": "hex-encoded",
-          "severity": "warning",
-          "explanation": "存在编码转义字符串（疑似混淆）",
-          "file": "client/client.js",
-          "line": 432,
-          "snippet": "\\u7F51\\u683C\\u88AB\\u538B\\u7F29\\u6210 [1fr, 0, 0] \\u540E\\u5B83\\u4F1A\\u843D\\u5728 0px \\u7684\\u7B2C 2 \\u8F68\\uFF0C\\u6574\\u4E2A\\u4E3B\\u754C\\u9762\\u88AB\\u6324\\u51FA"
-        },
-        {
-          "rule": "hex-encoded",
-          "severity": "warning",
-          "explanation": "存在编码转义字符串（疑似混淆）",
-          "file": "client/client.js",
-          "line": 433,
-          "snippet": "\\u89C6\\u53E3\\uFF08\\u53EA\\u5269\\u80CC\\u666F\\u56FE\\uFF09\\u3002\\u5FC5\\u987B\\u663E\\u5F0F\\u628A\\u5B83\\u62C9\\u56DE\\u7B2C 1 \\u8F68\\uFF08issue #5\\uFF09\\u3002"
-        },
-        {
-          "rule": "hex-encoded",
-          "severity": "warning",
-          "explanation": "存在编码转义字符串（疑似混淆）",
-          "file": "client/client.js",
-          "line": 434,
-          "snippet": "\\u7B2C 3 \\u5217\\uFF08details\\uFF09\\u4FDD\\u6301 0 \\u8F68\\u5373\\u53EF\\uFF0C\\u65E0\\u9700\\u5904\\u7406\\u3002 */"
-        },
-        {
-          "rule": "hex-encoded",
-          "severity": "warning",
-          "explanation": "存在编码转义字符串（疑似混淆）",
-          "file": "client/client.js",
-          "line": 1100,
-          "snippet": "\"open\": \"\\u6253\\u5F00\\u76EE\\u5F55\","
-        },
-        {
-          "rule": "hex-encoded",
-          "severity": "warning",
-          "explanation": "存在编码转义字符串（疑似混淆）",
-          "file": "client/client.js",
-          "line": 1101,
-          "snippet": "\"close\": \"\\u6536\\u8D77\\u76EE\\u5F55\","
-        },
-        {
-          "rule": "hex-encoded",
-          "severity": "warning",
-          "explanation": "存在编码转义字符串（疑似混淆）",
-          "file": "client/client.js",
-          "line": 1102,
-          "snippet": "\"backdrop\": \"\\u70B9\\u51FB\\u5173\\u95ED\\u76EE\\u5F55\","
-        },
-        {
-          "rule": "hex-encoded",
-          "severity": "warning",
-          "explanation": "存在编码转义字符串（疑似混淆）",
-          "file": "client/client.js",
-          "line": 1103,
-          "snippet": "\"sessionLog\": \"\\u5BFC\\u51FA\\u4F1A\\u8BDD\\u65E5\\u5FD7\","
-        },
-        {
-          "rule": "hex-encoded",
-          "severity": "warning",
-          "explanation": "存在编码转义字符串（疑似混淆）",
-          "file": "client/client.js",
-          "line": 1104,
-          "snippet": "\"files\": \"\\u6587\\u4EF6\\u6D4F\\u89C8\""
-        },
-        {
-          "rule": "shell-exec",
-          "severity": "critical",
-          "explanation": "通过子进程 shell 执行命令（child_process.exec/execSync）",
-          "file": "lib/tunnel.mjs",
-          "line": 276,
-          "snippet": "execSync(process.platform === 'win32' ? 'where cloudflared' : 'command -v cloudflared', { stdio: 'ignore' });"
-        }
-      ],
-      "trust_notes": [
-        "仓库创建不足 30 天（2026-08-15）"
-      ],
-      "reviewed_commit": "ae62d7e92021007ac9aec285a6553d460b257e13",
-      "review_mode": "delta",
-      "scanned_files": 7,
-      "total_files": 35,
-      "osv": {
-        "status": "ok",
         "findings": 0
       },
       "llm_review": {
