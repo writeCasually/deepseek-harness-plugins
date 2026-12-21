@@ -1,6 +1,6 @@
 {
   "schema_version": 6,
-  "generated_at": "2026-12-21T07:09:07.932Z",
+  "generated_at": "2026-12-21T10:39:23.712Z",
   "plugins": [
     {
       "id": "omdsh-dev/dsh-open-in-vscode",
@@ -23003,10 +23003,8 @@
         "zh": "OpenPencil 现已更名为 OP Studio，已有的 .op 文件可以继续打开。",
         "en": "OP Studio is the new name for OpenPencil. Open your existing .op files as usual."
       },
-      "risk_level": "moderate",
-      "risk_notes": [
-        "监听键盘输入事件 @ packages/op-dsh/src/client/index.tsx:763"
-      ],
+      "risk_level": "low",
+      "risk_notes": [],
       "risk_evidence": [
         {
           "explanation": "监听键盘输入事件",
@@ -23017,13 +23015,217 @@
       ],
       "privacy_risk": false,
       "privacy_notes": [],
-      "security_notes": [
-        "监听键盘输入事件"
-      ],
+      "security_notes": [],
       "reviewed_commit": "1ae52226fe5cd0dbe937644625fb59b2279743e6",
       "source": "discovered",
       "review_status": "flagged",
       "reviewed_at": "2026-12-20T09:25:58.248Z"
+    },
+    {
+      "id": "dream-num/officelab",
+      "name": "officelab",
+      "author": "dream-num",
+      "description": "Manage the Office content your agents create. An open-source, self-hosted workspace where people and AI agents edit, collaborate, and review changes. Built with Univer Office SDK.",
+      "repo_url": "https://github.com/dream-num/officelab",
+      "homepage": "https://space.univer.ai",
+      "stars": 2208,
+      "forks": 236,
+      "open_issues": 54,
+      "watchers": 0,
+      "pushed_at": "2026-12-21T10:25:49Z",
+      "archived": false,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "topics": [
+        "agent-artifacts",
+        "board",
+        "docx",
+        "dsh-plugin",
+        "excel",
+        "local-first",
+        "notion-database",
+        "office",
+        "pptx",
+        "self-hosted",
+        "univer",
+        "workspace",
+        "xlsx"
+      ],
+      "category": "plugin",
+      "kind": "dsh-bundle+client",
+      "official": false,
+      "compatibility": "compatible",
+      "compatibility_reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle / dsh.client manifest",
+      "description_i18n": {
+        "zh": "1. 隔离草稿。 每项任务都在仓库的 Worktree Pull Request 中进行。对 Sheet、Doc、Slide、Base 和 Board 的修改在合入前不会污染主线版本。",
+        "en": "1. Isolated drafts. Every task runs in a Worktree pull request against your repository. Changes to Sheets, Docs, Slides, Bases, and Boards stay out of trunk until merged."
+      },
+      "risk_level": "moderate",
+      "risk_notes": [
+        "依赖 @modelcontextprotocol/server 与知名包 semver 名称高度相似（编辑距离 1），存在仿冒风险 @ package.json#4",
+        "依赖 semver@7.8.5 存在已知漏洞（GHSA-rfgr-cjwv-66j6） @ <dependencies>",
+        "依赖 zod@4.4.3 存在已知漏洞（GHSA-mrhx-c7xc-m3w5） @ <dependencies>",
+        "读取环境变量（可能包含敏感信息） @ apps/agent/desktop/src/main.cjs:182"
+      ],
+      "risk_evidence": [
+        {
+          "explanation": "依赖 @modelcontextprotocol/server 与知名包 semver 名称高度相似（编辑距离 1），存在仿冒风险",
+          "file": "package.json#4"
+        },
+        {
+          "explanation": "依赖 semver@7.8.5 存在已知漏洞（GHSA-rfgr-cjwv-66j6）",
+          "file": "<dependencies>"
+        },
+        {
+          "explanation": "依赖 zod@4.4.3 存在已知漏洞（GHSA-mrhx-c7xc-m3w5）",
+          "file": "<dependencies>"
+        },
+        {
+          "explanation": "读取环境变量（可能包含敏感信息）",
+          "file": "apps/agent/desktop/src/main.cjs",
+          "line": 182
+        }
+      ],
+      "privacy_risk": true,
+      "privacy_notes": [
+        "读取环境变量（可能包含敏感信息）"
+      ],
+      "security_notes": [
+        "依赖 @modelcontextprotocol/server 与知名包 semver 名称高度相似（编辑距离 1），存在仿冒风险",
+        "依赖 semver@7.8.5 存在已知漏洞（GHSA-rfgr-cjwv-66j6）",
+        "依赖 zod@4.4.3 存在已知漏洞（GHSA-mrhx-c7xc-m3w5）"
+      ],
+      "reviewed_commit": "e1281ad2ddd6961986559c0a1d0ee0aeb171f914",
+      "source": "discovered",
+      "review_status": "flagged",
+      "reviewed_at": "2026-12-21T10:39:23.712Z"
+    },
+    {
+      "id": "modelgo/dsh-modelgo-provider",
+      "name": "dsh-modelgo-provider",
+      "author": "modelgo",
+      "description": "ModelGo provider for DeepSeek Harness (dsh): ModelGo chat models in the dsh model picker with one key.",
+      "repo_url": "https://github.com/modelgo/dsh-modelgo-provider",
+      "homepage": "https://modelgo.ai/?utm_source=dsh-market&utm_medium=sponsorship&utm_content=market_first_plugin&campaign_id=dsh-market&ad_group_id=market_first_plugin",
+      "stars": 754,
+      "forks": 19,
+      "open_issues": 2,
+      "watchers": 0,
+      "pushed_at": "2026-12-21T10:29:08Z",
+      "archived": false,
+      "language": "JavaScript",
+      "license": "MIT",
+      "topics": [
+        "anthropic",
+        "deepseek-harness",
+        "dsh-plugin",
+        "llm",
+        "llm-gateway",
+        "modelgo",
+        "openai-compatible"
+      ],
+      "category": "plugin",
+      "kind": "dsh-bundle+client",
+      "official": false,
+      "compatibility": "compatible",
+      "compatibility_reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle / dsh.client manifest",
+      "description_i18n": {
+        "zh": "桌面版：插件 → 添加插件，输入 @model-go/dsh-modelgo-provider。",
+        "en": "Desktop app: Plugins → Add plugin, enter @model-go/dsh-modelgo-provider."
+      },
+      "risk_level": "moderate",
+      "risk_notes": [
+        "存在 Base64 解码行为 @ lib/images.js:171",
+        "通过子进程 shell 执行命令（child_process.exec/execSync） @ scripts/check-dsh-range.mjs:27",
+        "访问第三方网络地址（如 modelgo.ai） @ lib/images.js:10",
+        "访问第三方网络地址（如 api.modelgo.ai、modelgo-web-api.modelgo.ai） @ lib/pricing.js:55",
+        "访问第三方网络地址（如 api.modelgo.ai、modelgo.ai） @ lib/sites.js:14",
+        "访问第三方网络地址（如 api.modelgo.ai） @ lib/util.js:5",
+        "读取环境变量并访问第三方地址，需确认未外发敏感信息（如 mock） @ scripts/mock-gateway.mjs:195",
+        "访问第三方网络地址（如 mock） @ scripts/mock-gateway.mjs:108",
+        "读取环境变量（可能包含敏感信息） @ scripts/smoke-e2e.mjs:37",
+        "访问第三方网络地址（如 api.modelgo.ai、api.modelgo.ai.、modelgo.ai、w3.org） @ client.js:58",
+        "访问第三方网络地址（如 api.modelgo.ai、dsh.local、mock、modelgo-web-api.modelgo.ai） @ test/client.test.js:198"
+      ],
+      "risk_evidence": [
+        {
+          "explanation": "存在 Base64 解码行为",
+          "file": "lib/images.js",
+          "line": 171,
+          "confidence": 1
+        },
+        {
+          "explanation": "通过子进程 shell 执行命令（child_process.exec/execSync）",
+          "file": "scripts/check-dsh-range.mjs",
+          "line": 27,
+          "confidence": 1
+        },
+        {
+          "explanation": "访问第三方网络地址（如 modelgo.ai）",
+          "file": "lib/images.js",
+          "line": 10
+        },
+        {
+          "explanation": "访问第三方网络地址（如 api.modelgo.ai、modelgo-web-api.modelgo.ai）",
+          "file": "lib/pricing.js",
+          "line": 55
+        },
+        {
+          "explanation": "访问第三方网络地址（如 api.modelgo.ai、modelgo.ai）",
+          "file": "lib/sites.js",
+          "line": 14
+        },
+        {
+          "explanation": "访问第三方网络地址（如 api.modelgo.ai）",
+          "file": "lib/util.js",
+          "line": 5
+        },
+        {
+          "explanation": "读取环境变量并访问第三方地址，需确认未外发敏感信息（如 mock）",
+          "file": "scripts/mock-gateway.mjs",
+          "line": 195
+        },
+        {
+          "explanation": "访问第三方网络地址（如 mock）",
+          "file": "scripts/mock-gateway.mjs",
+          "line": 108
+        },
+        {
+          "explanation": "读取环境变量（可能包含敏感信息）",
+          "file": "scripts/smoke-e2e.mjs",
+          "line": 37
+        },
+        {
+          "explanation": "访问第三方网络地址（如 api.modelgo.ai、api.modelgo.ai.、modelgo.ai、w3.org）",
+          "file": "client.js",
+          "line": 58
+        },
+        {
+          "explanation": "访问第三方网络地址（如 api.modelgo.ai、dsh.local、mock、modelgo-web-api.modelgo.ai）",
+          "file": "test/client.test.js",
+          "line": 198
+        }
+      ],
+      "privacy_risk": true,
+      "privacy_notes": [
+        "访问第三方网络地址（如 modelgo.ai）",
+        "访问第三方网络地址（如 api.modelgo.ai、modelgo-web-api.modelgo.ai）",
+        "访问第三方网络地址（如 api.modelgo.ai、modelgo.ai）",
+        "访问第三方网络地址（如 api.modelgo.ai）",
+        "读取环境变量并访问第三方地址，需确认未外发敏感信息（如 mock）",
+        "访问第三方网络地址（如 mock）",
+        "读取环境变量（可能包含敏感信息）",
+        "访问第三方网络地址（如 api.modelgo.ai、api.modelgo.ai.、modelgo.ai、w3.org）",
+        "访问第三方网络地址（如 api.modelgo.ai、dsh.local、mock、modelgo-web-api.modelgo.ai）"
+      ],
+      "security_notes": [
+        "存在 Base64 解码行为",
+        "通过子进程 shell 执行命令（child_process.exec/execSync）"
+      ],
+      "reviewed_commit": "34136fd2a00f50f6a6edd2387feaad87e4b00bb8",
+      "source": "discovered",
+      "review_status": "flagged",
+      "reviewed_at": "2026-12-21T10:39:23.712Z"
     }
   ]
 }
