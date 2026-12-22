@@ -160,6 +160,7 @@ Full list with per-package descriptions is in [docs/official-plugins.json](docs/
 | [Openwrite](https://github.com/LiPu-jpg/Openwrite) | [@LiPu-jpg](https://github.com/LiPu-jpg) | dsh-Openwrite：OpenWrite 的 DeepSeek Harness 小说创作插件，含统一创作 Agent、90 个小说工具、原生工作台与标准审稿 DAG |
 | [dsh-handbook](https://github.com/Electricitysheep/dsh-handbook) | [@Electricitysheep](https://github.com/Electricitysheep) | DeepSeek Harness (dsh) 从 0 到 1 深度手册：安装/插件开发/性能调优/实测案例/同模型多 Agent 实测对比（中文 + 英文 PDF） |
 | [dsh-mobile-plugin](https://github.com/WNLUO/dsh-mobile-plugin) | [@WNLUO](https://github.com/WNLUO) | AI-HUB for DeepSeek Harness: iOS/Android client with mobile API (/api/mobile/v1), outbound relay tunnel, LAN pairing, headless host. 手机远程操控 DSH：看会话、发消息、点审批、管文件，无需公网 IP。 |
+| [OpenDirector](https://github.com/ThinkFlowLab/OpenDirector) | [@ThinkFlowLab](https://github.com/ThinkFlowLab) | Build an easy-to-use workflow for the next generation of video creation with agent |
 | [dsh-model-router](https://github.com/Alice-Marx/dsh-model-router) | [@Alice-Marx](https://github.com/Alice-Marx) | Want release notes only? Click Watch → Custom → Releases (you do not need Watching all activity). |
 | [dsh-memory-evolve](https://github.com/csyangwen/dsh-memory-evolve) | [@csyangwen](https://github.com/csyangwen) | 为 DeepSeek Harness 带来「跨会话长期记忆 + 后台自我进化」能力的纯插件实现：五轨记忆 · git 分支感知 · 回合内自我审查 · 技能自我进化与技能管理器 · 四轨待办 · COI 调度 · 会话广播 · 会话搜索 · 提示词管理器 · 临时信息便签——零核心修改、零运行时依赖，随装随用、卸载即净。 |
 | [fujiang-dsh](https://github.com/c3cvld7aag/fujiang-dsh) | [@c3cvld7aag](https://github.com/c3cvld7aag) | 富江DSH完美破甲｜富江破甲 DSH 本地插件，内置提示词规则，支持 Windows 一键安装、环境自动准备与一键卸载，全中文使用说明。 |
@@ -336,7 +337,7 @@ Full list with per-package descriptions is in [docs/official-plugins.json](docs/
 | [dsh-echocat-skill-panel](https://github.com/VDERR/dsh-echocat-skill-panel) | [@VDERR](https://github.com/VDERR) | DSH 技能调用审计 + 应用内 skill 管理器 |
 | [dsh-model-router](https://github.com/tianji-qingtian/dsh-model-router) | [@tianji-qingtian](https://github.com/tianji-qingtian) | 模型路由与成本优化器：简单问题 flash 直答、故障自动降级、会话 token/缓存/成本实时面板 \| Model router & cost optimizer for DeepSeek Harness: flash quick-answers for simple questions, failure fallback, live token/cache/cost panel |
 
-Includes 270 plugins, official plugins first; see [docs/plugins.json](docs/plugins.json) for source and update time.
+Includes 271 plugins, official plugins first; see [docs/plugins.json](docs/plugins.json) for source and update time.
 
 <!-- PLUGINS_END -->
 

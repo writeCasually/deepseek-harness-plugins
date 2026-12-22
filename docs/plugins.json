@@ -1,6 +1,6 @@
 {
   "schema_version": 6,
-  "generated_at": "2026-12-22T01:18:51.126Z",
+  "generated_at": "2026-12-22T10:17:58.599Z",
   "plugins": [
     {
       "id": "omdsh-dev/dsh-open-in-vscode",
@@ -23064,14 +23064,9 @@
       "risk_notes": [
         "依赖 @modelcontextprotocol/server 与知名包 semver 名称高度相似（编辑距离 1），存在仿冒风险 @ package.json#4",
         "依赖 semver@7.8.5 存在已知漏洞（GHSA-rfgr-cjwv-66j6） @ <dependencies>",
-        "依赖 zod@4.4.3 存在已知漏洞（GHSA-mrhx-c7xc-m3w5） @ <dependencies>",
-        "读取环境变量（可能包含敏感信息） @ apps/agent/desktop/src/main.cjs:182"
+        "依赖 zod@4.4.3 存在已知漏洞（GHSA-mrhx-c7xc-m3w5） @ <dependencies>"
       ],
       "risk_evidence": [
-        {
-          "explanation": "依赖 @modelcontextprotocol/server 与知名包 semver 名称高度相似（编辑距离 1），存在仿冒风险",
-          "file": "package.json#4"
-        },
         {
           "explanation": "依赖 semver@7.8.5 存在已知漏洞（GHSA-rfgr-cjwv-66j6）",
           "file": "<dependencies>"
@@ -23087,14 +23082,8 @@
         }
       ],
       "privacy_risk": true,
-      "privacy_notes": [
-        "读取环境变量（可能包含敏感信息）"
-      ],
-      "security_notes": [
-        "依赖 @modelcontextprotocol/server 与知名包 semver 名称高度相似（编辑距离 1），存在仿冒风险",
-        "依赖 semver@7.8.5 存在已知漏洞（GHSA-rfgr-cjwv-66j6）",
-        "依赖 zod@4.4.3 存在已知漏洞（GHSA-mrhx-c7xc-m3w5）"
-      ],
+      "privacy_notes": [],
+      "security_notes": [],
       "reviewed_commit": "e1281ad2ddd6961986559c0a1d0ee0aeb171f914",
       "source": "discovered",
       "review_status": "flagged",
@@ -23133,20 +23122,8 @@
         "zh": "桌面版：插件 → 添加插件，输入 @model-go/dsh-modelgo-provider。",
         "en": "Desktop app: Plugins → Add plugin, enter @model-go/dsh-modelgo-provider."
       },
-      "risk_level": "moderate",
-      "risk_notes": [
-        "存在 Base64 解码行为 @ lib/images.js:171",
-        "通过子进程 shell 执行命令（child_process.exec/execSync） @ scripts/check-dsh-range.mjs:27",
-        "访问第三方网络地址（如 modelgo.ai） @ lib/images.js:10",
-        "访问第三方网络地址（如 api.modelgo.ai、modelgo-web-api.modelgo.ai） @ lib/pricing.js:55",
-        "访问第三方网络地址（如 api.modelgo.ai、modelgo.ai） @ lib/sites.js:14",
-        "访问第三方网络地址（如 api.modelgo.ai） @ lib/util.js:5",
-        "读取环境变量并访问第三方地址，需确认未外发敏感信息（如 mock） @ scripts/mock-gateway.mjs:195",
-        "访问第三方网络地址（如 mock） @ scripts/mock-gateway.mjs:108",
-        "读取环境变量（可能包含敏感信息） @ scripts/smoke-e2e.mjs:37",
-        "访问第三方网络地址（如 api.modelgo.ai、api.modelgo.ai.、modelgo.ai、w3.org） @ client.js:58",
-        "访问第三方网络地址（如 api.modelgo.ai、dsh.local、mock、modelgo-web-api.modelgo.ai） @ test/client.test.js:198"
-      ],
+      "risk_level": "low",
+      "risk_notes": [],
       "risk_evidence": [
         {
           "explanation": "存在 Base64 解码行为",
@@ -23207,25 +23184,166 @@
         }
       ],
       "privacy_risk": true,
-      "privacy_notes": [
-        "访问第三方网络地址（如 modelgo.ai）",
-        "访问第三方网络地址（如 api.modelgo.ai、modelgo-web-api.modelgo.ai）",
-        "访问第三方网络地址（如 api.modelgo.ai、modelgo.ai）",
-        "访问第三方网络地址（如 api.modelgo.ai）",
-        "读取环境变量并访问第三方地址，需确认未外发敏感信息（如 mock）",
-        "访问第三方网络地址（如 mock）",
-        "读取环境变量（可能包含敏感信息）",
-        "访问第三方网络地址（如 api.modelgo.ai、api.modelgo.ai.、modelgo.ai、w3.org）",
-        "访问第三方网络地址（如 api.modelgo.ai、dsh.local、mock、modelgo-web-api.modelgo.ai）"
-      ],
-      "security_notes": [
-        "存在 Base64 解码行为",
-        "通过子进程 shell 执行命令（child_process.exec/execSync）"
-      ],
+      "privacy_notes": [],
+      "security_notes": [],
       "reviewed_commit": "34136fd2a00f50f6a6edd2387feaad87e4b00bb8",
       "source": "discovered",
       "review_status": "flagged",
       "reviewed_at": "2026-12-21T10:39:23.712Z"
+    },
+    {
+      "id": "ThinkFlowLab/OpenDirector",
+      "name": "OpenDirector",
+      "author": "ThinkFlowLab",
+      "description": "Build an easy-to-use workflow for the next generation of video creation with agent",
+      "repo_url": "https://github.com/ThinkFlowLab/OpenDirector",
+      "homepage": "https://thinkflowlab.github.io/OpenDirector/",
+      "stars": 1053,
+      "forks": 88,
+      "open_issues": 351,
+      "watchers": 0,
+      "pushed_at": "2026-12-22T09:39:08Z",
+      "archived": false,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "topics": [
+        "agentic-workflow",
+        "claude-code",
+        "codex",
+        "deepseek-harness",
+        "dsh-plugin",
+        "jiuwenswarm",
+        "opencode",
+        "plugins",
+        "video-generation"
+      ],
+      "category": "plugin",
+      "kind": "dsh-bundle+client",
+      "official": false,
+      "compatibility": "compatible",
+      "compatibility_reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle / dsh.client manifest",
+      "description_i18n": {
+        "zh": "OpenDirector 的创作框架（Creative Harness）通过本地 Project Host 连接应用和 CLI。Host 管理工程状态，也负责运行任务。",
+        "en": "OpenDirector overview · 58 seconds · 1920 × 1080 · 30 fps · Watch on the website"
+      },
+      "risk_level": "moderate",
+      "risk_notes": [
+        "通过子进程 shell 执行命令（child_process.exec/execSync） @ apps/desktop/scripts/mac-media.mjs:11",
+        "通过子进程 shell 执行命令（child_process.exec/execSync） @ apps/desktop/scripts/smoke-updates.mjs:150",
+        "使用屏幕/画面采集能力 @ apps/desktop/scripts/smoke-updates.mjs:59",
+        "使用屏幕/画面采集能力 @ apps/desktop/scripts/smoke-window.mjs:158",
+        "使用屏幕/画面采集能力 @ apps/desktop/scripts/smoke-window.mjs:169",
+        "使用屏幕/画面采集能力 @ apps/desktop/scripts/smoke-window.mjs:174",
+        "通过子进程 shell 执行命令（child_process.exec/execSync） @ apps/desktop/scripts/smoke.mjs:23",
+        "通过子进程 shell 执行命令（child_process.exec/execSync） @ apps/desktop/scripts/smoke.mjs:35",
+        "依赖 parse5@7.3.0 存在已知漏洞（GHSA-wp8c-jm64-5g84） @ <dependencies>",
+        "依赖 zod@4.4.3 存在已知漏洞（GHSA-mrhx-c7xc-m3w5） @ <dependencies>",
+        "依赖 @anthropic-ai/claude-code@2.1.220 存在已知漏洞（GHSA-5xjx-9qx6-jcrv） @ <dependencies>",
+        "读取环境变量（可能包含敏感信息） @ apps/desktop/src/main.mjs:22",
+        "读取浏览器 Cookie/存储（未发现值进入请求，需自行确认不外发） @ apps/desktop/scripts/smoke-updates.mjs:92",
+        "读取环境变量并访问第三方地址，需确认未外发敏感信息（如 example.com、example.org） @ apps/desktop/scripts/smoke-updates.mjs:13",
+        "访问第三方网络地址（如 example.com、example.org） @ apps/desktop/scripts/smoke-updates.mjs:72"
+      ],
+      "risk_evidence": [
+        {
+          "explanation": "通过子进程 shell 执行命令（child_process.exec/execSync）",
+          "file": "apps/desktop/scripts/mac-media.mjs",
+          "line": 11,
+          "confidence": 1
+        },
+        {
+          "explanation": "通过子进程 shell 执行命令（child_process.exec/execSync）",
+          "file": "apps/desktop/scripts/smoke-updates.mjs",
+          "line": 150,
+          "confidence": 1
+        },
+        {
+          "explanation": "使用屏幕/画面采集能力",
+          "file": "apps/desktop/scripts/smoke-updates.mjs",
+          "line": 59,
+          "confidence": 1
+        },
+        {
+          "explanation": "使用屏幕/画面采集能力",
+          "file": "apps/desktop/scripts/smoke-window.mjs",
+          "line": 158,
+          "confidence": 1
+        },
+        {
+          "explanation": "使用屏幕/画面采集能力",
+          "file": "apps/desktop/scripts/smoke-window.mjs",
+          "line": 169,
+          "confidence": 1
+        },
+        {
+          "explanation": "使用屏幕/画面采集能力",
+          "file": "apps/desktop/scripts/smoke-window.mjs",
+          "line": 174,
+          "confidence": 1
+        },
+        {
+          "explanation": "通过子进程 shell 执行命令（child_process.exec/execSync）",
+          "file": "apps/desktop/scripts/smoke.mjs",
+          "line": 23,
+          "confidence": 1
+        },
+        {
+          "explanation": "通过子进程 shell 执行命令（child_process.exec/execSync）",
+          "file": "apps/desktop/scripts/smoke.mjs",
+          "line": 35,
+          "confidence": 1
+        },
+        {
+          "explanation": "依赖 parse5@7.3.0 存在已知漏洞（GHSA-wp8c-jm64-5g84）",
+          "file": "<dependencies>"
+        },
+        {
+          "explanation": "依赖 zod@4.4.3 存在已知漏洞（GHSA-mrhx-c7xc-m3w5）",
+          "file": "<dependencies>"
+        },
+        {
+          "explanation": "依赖 @anthropic-ai/claude-code@2.1.220 存在已知漏洞（GHSA-5xjx-9qx6-jcrv）",
+          "file": "<dependencies>"
+        },
+        {
+          "explanation": "读取环境变量（可能包含敏感信息）",
+          "file": "apps/desktop/src/main.mjs",
+          "line": 22
+        },
+        {
+          "explanation": "读取浏览器 Cookie/存储（未发现值进入请求，需自行确认不外发）",
+          "file": "apps/desktop/scripts/smoke-updates.mjs",
+          "line": 92
+        },
+        {
+          "explanation": "读取环境变量并访问第三方地址，需确认未外发敏感信息（如 example.com、example.org）",
+          "file": "apps/desktop/scripts/smoke-updates.mjs",
+          "line": 13
+        },
+        {
+          "explanation": "访问第三方网络地址（如 example.com、example.org）",
+          "file": "apps/desktop/scripts/smoke-updates.mjs",
+          "line": 72
+        }
+      ],
+      "privacy_risk": true,
+      "privacy_notes": [
+        "读取环境变量（可能包含敏感信息）",
+        "读取浏览器 Cookie/存储（未发现值进入请求，需自行确认不外发）",
+        "读取环境变量并访问第三方地址，需确认未外发敏感信息（如 example.com、example.org）",
+        "访问第三方网络地址（如 example.com、example.org）"
+      ],
+      "security_notes": [
+        "通过子进程 shell 执行命令（child_process.exec/execSync）",
+        "使用屏幕/画面采集能力",
+        "依赖 parse5@7.3.0 存在已知漏洞（GHSA-wp8c-jm64-5g84）",
+        "依赖 zod@4.4.3 存在已知漏洞（GHSA-mrhx-c7xc-m3w5）",
+        "依赖 @anthropic-ai/claude-code@2.1.220 存在已知漏洞（GHSA-5xjx-9qx6-jcrv）"
+      ],
+      "reviewed_commit": "99ab1b1626d6f5f568b4f49a2dc2db3f873eee3a",
+      "source": "discovered",
+      "review_status": "flagged",
+      "reviewed_at": "2026-12-22T10:17:58.599Z"
     }
   ]
 }

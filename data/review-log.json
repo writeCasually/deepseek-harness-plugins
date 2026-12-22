@@ -1,6 +1,141 @@
 {
-  "updated_at": "2026-12-21T10:39:23.712Z",
+  "updated_at": "2026-12-22T10:17:58.599Z",
   "decisions": [
+    {
+      "id": "ThinkFlowLab/OpenDirector",
+      "verdict": "flagged",
+      "compatibility": {
+        "official": false,
+        "compatible": true,
+        "kind": "dsh-bundle+client",
+        "reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle / dsh.client manifest"
+      },
+      "findings": [
+        "通过子进程 shell 执行命令（child_process.exec/execSync）",
+        "通过子进程 shell 执行命令（child_process.exec/execSync）",
+        "使用屏幕/画面采集能力",
+        "使用屏幕/画面采集能力",
+        "使用屏幕/画面采集能力",
+        "使用屏幕/画面采集能力",
+        "通过子进程 shell 执行命令（child_process.exec/execSync）",
+        "通过子进程 shell 执行命令（child_process.exec/execSync）",
+        "依赖 parse5@7.3.0 存在已知漏洞（GHSA-wp8c-jm64-5g84）",
+        "依赖 zod@4.4.3 存在已知漏洞（GHSA-mrhx-c7xc-m3w5）",
+        "依赖 @anthropic-ai/claude-code@2.1.220 存在已知漏洞（GHSA-5xjx-9qx6-jcrv）"
+      ],
+      "privacy_notes": [
+        "读取环境变量（可能包含敏感信息）",
+        "读取浏览器 Cookie/存储（未发现值进入请求，需自行确认不外发）",
+        "读取环境变量并访问第三方地址，需确认未外发敏感信息（如 example.com、example.org）",
+        "访问第三方网络地址（如 example.com、example.org）"
+      ],
+      "evidence": [
+        {
+          "rule": "shell-exec",
+          "severity": "warning",
+          "explanation": "通过子进程 shell 执行命令（child_process.exec/execSync）",
+          "file": "apps/desktop/scripts/mac-media.mjs",
+          "line": 11,
+          "snippet": "const output = execFileSync('/usr/bin/otool', ['-arch', arch, '-L', join(source, name)], { encoding: 'utf8', stdio: 'pipe' });"
+        },
+        {
+          "rule": "shell-exec",
+          "severity": "warning",
+          "explanation": "通过子进程 shell 执行命令（child_process.exec/execSync）",
+          "file": "apps/desktop/scripts/smoke-updates.mjs",
+          "line": 150,
+          "snippet": "const frames = execFileSync(probe, ['-v', 'error', '-count_frames', '-select_streams', 'v:0',"
+        },
+        {
+          "rule": "screen-capture",
+          "severity": "warning",
+          "explanation": "使用屏幕/画面采集能力",
+          "file": "apps/desktop/scripts/smoke-updates.mjs",
+          "line": 59,
+          "snippet": "const shot = name => page.screenshot({ path: join(evidence, name + '.png') });"
+        },
+        {
+          "rule": "screen-capture",
+          "severity": "warning",
+          "explanation": "使用屏幕/画面采集能力",
+          "file": "apps/desktop/scripts/smoke-window.mjs",
+          "line": 158,
+          "snippet": "writeFileSync(join(evidence, `project-menu-${language}.png`), (await window.webContents.capturePage()).toPNG());"
+        },
+        {
+          "rule": "screen-capture",
+          "severity": "warning",
+          "explanation": "使用屏幕/画面采集能力",
+          "file": "apps/desktop/scripts/smoke-window.mjs",
+          "line": 169,
+          "snippet": "writeFileSync(join(evidence, `new-project-hover-${language}.png`), (await window.webContents.capturePage()).toPNG());"
+        },
+        {
+          "rule": "screen-capture",
+          "severity": "warning",
+          "explanation": "使用屏幕/画面采集能力",
+          "file": "apps/desktop/scripts/smoke-window.mjs",
+          "line": 174,
+          "snippet": "writeFileSync(join(evidence, `search-open-${language}.png`), (await window.webContents.capturePage()).toPNG());"
+        },
+        {
+          "rule": "shell-exec",
+          "severity": "warning",
+          "explanation": "通过子进程 shell 执行命令（child_process.exec/execSync）",
+          "file": "apps/desktop/scripts/smoke.mjs",
+          "line": 23,
+          "snippet": "const agentScript = fileURLToPath(new URL('./smoke-agent.py', import.meta.url));"
+        },
+        {
+          "rule": "shell-exec",
+          "severity": "warning",
+          "explanation": "通过子进程 shell 执行命令（child_process.exec/execSync）",
+          "file": "apps/desktop/scripts/smoke.mjs",
+          "line": 35,
+          "snippet": "await access(join(runtime, 'bin/LICENSE.three.txt'));"
+        },
+        {
+          "rule": "osv-vuln",
+          "severity": "warning",
+          "explanation": "依赖 parse5@7.3.0 存在已知漏洞（GHSA-wp8c-jm64-5g84）",
+          "file": "<dependencies>",
+          "line": 0,
+          "snippet": "parse5@7.3.0"
+        },
+        {
+          "rule": "osv-vuln",
+          "severity": "warning",
+          "explanation": "依赖 zod@4.4.3 存在已知漏洞（GHSA-mrhx-c7xc-m3w5）",
+          "file": "<dependencies>",
+          "line": 0,
+          "snippet": "zod@4.4.3"
+        },
+        {
+          "rule": "osv-vuln",
+          "severity": "warning",
+          "explanation": "依赖 @anthropic-ai/claude-code@2.1.220 存在已知漏洞（GHSA-5xjx-9qx6-jcrv）",
+          "file": "<dependencies>",
+          "line": 0,
+          "snippet": "@anthropic-ai/claude-code@2.1.220"
+        }
+      ],
+      "trust_notes": [],
+      "reviewed_commit": "99ab1b1626d6f5f568b4f49a2dc2db3f873eee3a",
+      "review_mode": "full",
+      "scanned_files": 28,
+      "total_files": 1814,
+      "osv": {
+        "status": "ok",
+        "findings": 3
+      },
+      "llm_review": {
+        "status": "skipped",
+        "verdict": "none",
+        "rationale": "未配置 LLM_API_KEY",
+        "error": ""
+      },
+      "reviewed_at": "2026-12-22T10:17:58.599Z"
+    },
     {
       "id": "dream-num/officelab",
       "verdict": "flagged",
@@ -64264,133 +64399,6 @@
       },
       "llm_review": {
         "status": "skipped"
-      },
-      "reviewed_at": "2026-08-20T11:21:36.540Z"
-    },
-    {
-      "id": "nutshellai-tech/mobius",
-      "verdict": "blocked",
-      "compatibility": {
-        "official": false,
-        "compatible": true,
-        "kind": "code",
-        "reason": "依赖 DSH/Cordis 生态包 @deepseek-ai/dsh-agent"
-      },
-      "findings": [
-        "存在 Base64 解码行为",
-        "监听键盘输入事件",
-        "监听键盘输入事件",
-        "监听键盘输入事件",
-        "监听键盘输入事件",
-        "监听键盘输入事件",
-        "动态加载远程 URL 代码（import/require 远程地址）",
-        "监听键盘输入事件",
-        "监听键盘输入事件",
-        "监听键盘输入事件"
-      ],
-      "privacy_notes": [
-        "读取浏览器 Cookie/存储并发送到网络",
-        "访问第三方网络地址（如 commons.wikimedia.org、w3.org）",
-        "访问第三方网络地址（如 ...）",
-        "访问第三方网络地址（如 w3.org）",
-        "访问第三方网络地址（如 arxiv.org、esm.sh）"
-      ],
-      "evidence": [
-        {
-          "rule": "base64",
-          "severity": "warning",
-          "explanation": "存在 Base64 解码行为",
-          "file": "mobius/desktop/index.js",
-          "line": 244,
-          "snippet": "const payload = JSON.parse(Buffer.from(this.opts.token.split(\".\")[1], \"base64\").toString(\"utf8\"));"
-        },
-        {
-          "rule": "keylog",
-          "severity": "warning",
-          "explanation": "监听键盘输入事件",
-          "file": "mobius/extension/best-api-console/frontend/main.js",
-          "line": 244,
-          "snippet": "$('cf-q').addEventListener('keydown', e => { if (e.key === 'Enter') $('cf-go').click(); });"
-        },
-        {
-          "rule": "keylog",
-          "severity": "warning",
-          "explanation": "监听键盘输入事件",
-          "file": "mobius/extension/bullet-heaven/frontend/main.js",
-          "line": 2322,
-          "snippet": "window.addEventListener('keydown', (event) => {"
-        },
-        {
-          "rule": "keylog",
-          "severity": "warning",
-          "explanation": "监听键盘输入事件",
-          "file": "mobius/extension/bullet-heaven/frontend/main.js",
-          "line": 2330,
-          "snippet": "window.addEventListener('keyup', (event) => input.keys.delete(event.key.toLowerCase()));"
-        },
-        {
-          "rule": "keylog",
-          "severity": "warning",
-          "explanation": "监听键盘输入事件",
-          "file": "mobius/extension/dot-logo-3d/frontend/main.js",
-          "line": 475,
-          "snippet": "window.addEventListener('keydown', (e) => {"
-        },
-        {
-          "rule": "keylog",
-          "severity": "warning",
-          "explanation": "监听键盘输入事件",
-          "file": "mobius/extension/dot-logo-3d/frontend/main.js",
-          "line": 1127,
-          "snippet": "$('presetNameInput')?.addEventListener('keydown', (e) => {"
-        },
-        {
-          "rule": "remote-code-import",
-          "severity": "critical",
-          "explanation": "动态加载远程 URL 代码（import/require 远程地址）",
-          "file": "mobius/extension/paper-reader/frontend/dist/main.js",
-          "line": 1,
-          "snippet": "import { marked } from 'https://esm.sh/marked@12';"
-        },
-        {
-          "rule": "keylog",
-          "severity": "warning",
-          "explanation": "监听键盘输入事件",
-          "file": "mobius/extension/paper-reader/frontend/dist/main.js",
-          "line": 1358,
-          "snippet": "element.addEventListener('keydown', (event) => {"
-        },
-        {
-          "rule": "keylog",
-          "severity": "warning",
-          "explanation": "监听键盘输入事件",
-          "file": "mobius/extension/paper-reader/frontend/dist/main.js",
-          "line": 1400,
-          "snippet": "$('chatInput').addEventListener('keydown', (event) => {"
-        },
-        {
-          "rule": "keylog",
-          "severity": "warning",
-          "explanation": "监听键盘输入事件",
-          "file": "mobius/extension/paper-reader/frontend/dist/main.js",
-          "line": 1436,
-          "snippet": "document.addEventListener('keydown', (event) => {"
-        }
-      ],
-      "trust_notes": [],
-      "reviewed_commit": "733001cbeba6ab207043e82dd810cfab781f985c",
-      "review_mode": "full",
-      "scanned_files": 11,
-      "total_files": 750,
-      "osv": {
-        "status": "skipped",
-        "findings": 0
-      },
-      "llm_review": {
-        "status": "skipped",
-        "verdict": "none",
-        "rationale": "未配置 LLM_API_KEY",
-        "error": ""
       },
       "reviewed_at": "2026-08-20T11:21:36.540Z"
     }
