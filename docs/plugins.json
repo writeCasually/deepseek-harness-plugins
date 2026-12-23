@@ -1,6 +1,6 @@
 {
   "schema_version": 6,
-  "generated_at": "2026-12-23T01:15:26.220Z",
+  "generated_at": "2026-12-23T10:07:25.421Z",
   "plugins": [
     {
       "id": "omdsh-dev/dsh-open-in-vscode",
@@ -23226,23 +23226,11 @@
         "zh": "OpenDirector 的创作框架（Creative Harness）通过本地 Project Host 连接应用和 CLI。Host 管理工程状态，也负责运行任务。",
         "en": "OpenDirector overview · 58 seconds · 1920 × 1080 · 30 fps · Watch on the website"
       },
-      "risk_level": "moderate",
+      "risk_level": "high",
       "risk_notes": [
-        "通过子进程 shell 执行命令（child_process.exec/execSync） @ apps/desktop/scripts/mac-media.mjs:11",
-        "通过子进程 shell 执行命令（child_process.exec/execSync） @ apps/desktop/scripts/smoke-updates.mjs:150",
-        "使用屏幕/画面采集能力 @ apps/desktop/scripts/smoke-updates.mjs:59",
-        "使用屏幕/画面采集能力 @ apps/desktop/scripts/smoke-window.mjs:158",
-        "使用屏幕/画面采集能力 @ apps/desktop/scripts/smoke-window.mjs:169",
-        "使用屏幕/画面采集能力 @ apps/desktop/scripts/smoke-window.mjs:174",
-        "通过子进程 shell 执行命令（child_process.exec/execSync） @ apps/desktop/scripts/smoke.mjs:23",
-        "通过子进程 shell 执行命令（child_process.exec/execSync） @ apps/desktop/scripts/smoke.mjs:35",
         "依赖 parse5@7.3.0 存在已知漏洞（GHSA-wp8c-jm64-5g84） @ <dependencies>",
         "依赖 zod@4.4.3 存在已知漏洞（GHSA-mrhx-c7xc-m3w5） @ <dependencies>",
-        "依赖 @anthropic-ai/claude-code@2.1.220 存在已知漏洞（GHSA-5xjx-9qx6-jcrv） @ <dependencies>",
-        "读取环境变量（可能包含敏感信息） @ apps/desktop/src/main.mjs:22",
-        "读取浏览器 Cookie/存储（未发现值进入请求，需自行确认不外发） @ apps/desktop/scripts/smoke-updates.mjs:92",
-        "读取环境变量并访问第三方地址，需确认未外发敏感信息（如 example.com、example.org） @ apps/desktop/scripts/smoke-updates.mjs:13",
-        "访问第三方网络地址（如 example.com、example.org） @ apps/desktop/scripts/smoke-updates.mjs:72"
+        "依赖 @anthropic-ai/claude-code@2.1.220 存在已知漏洞（GHSA-5xjx-9qx6-jcrv） @ <dependencies>"
       ],
       "risk_evidence": [
         {
@@ -23327,19 +23315,8 @@
         }
       ],
       "privacy_risk": true,
-      "privacy_notes": [
-        "读取环境变量（可能包含敏感信息）",
-        "读取浏览器 Cookie/存储（未发现值进入请求，需自行确认不外发）",
-        "读取环境变量并访问第三方地址，需确认未外发敏感信息（如 example.com、example.org）",
-        "访问第三方网络地址（如 example.com、example.org）"
-      ],
-      "security_notes": [
-        "通过子进程 shell 执行命令（child_process.exec/execSync）",
-        "使用屏幕/画面采集能力",
-        "依赖 parse5@7.3.0 存在已知漏洞（GHSA-wp8c-jm64-5g84）",
-        "依赖 zod@4.4.3 存在已知漏洞（GHSA-mrhx-c7xc-m3w5）",
-        "依赖 @anthropic-ai/claude-code@2.1.220 存在已知漏洞（GHSA-5xjx-9qx6-jcrv）"
-      ],
+      "privacy_notes": [],
+      "security_notes": [],
       "reviewed_commit": "99ab1b1626d6f5f568b4f49a2dc2db3f873eee3a",
       "source": "discovered",
       "review_status": "flagged",
