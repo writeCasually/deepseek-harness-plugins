@@ -1,6 +1,6 @@
 {
   "schema_version": 6,
-  "generated_at": "2026-12-24T01:21:39.504Z",
+  "generated_at": "2026-12-24T10:26:34.250Z",
   "plugins": [
     {
       "id": "omdsh-dev/dsh-open-in-vscode",
@@ -22979,6 +22979,69 @@
       "source": "discovered",
       "review_status": "flagged",
       "reviewed_at": "2026-12-22T10:17:58.599Z"
+    },
+    {
+      "id": "Burns1028/moa-plus",
+      "name": "moa-plus",
+      "author": "Burns1028",
+      "description": "DeepSeek Harness 的多智能体协作插件，支持智能体持续工作、共享知识、直接通信和独立审查。 Multi-agent collaboration for DeepSeek Harness: persistent agents, shared knowledge, direct communication, and independent review.",
+      "repo_url": "https://github.com/Burns1028/moa-plus",
+      "homepage": "https://github.com/Burns1028/moa-plus#see-it-in-action",
+      "stars": 663,
+      "forks": 8,
+      "open_issues": 6,
+      "watchers": 0,
+      "pushed_at": "2026-12-24T02:13:02Z",
+      "archived": false,
+      "language": "TypeScript",
+      "license": "MIT",
+      "topics": [
+        "agent-orchestration",
+        "ai-agents",
+        "deepseek",
+        "deepseek-harness",
+        "dsh-plugin",
+        "mixture-of-agents",
+        "multi-agent",
+        "shared-memory",
+        "typescript"
+      ],
+      "category": "plugin",
+      "kind": "dsh-bundle+client",
+      "official": false,
+      "compatibility": "compatible",
+      "compatibility_reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle / dsh.client manifest",
+      "description_i18n": {
+        "zh": "DeepSeek Harness 的多智能体协作插件。让子助手并行处理独立任务，随时向其中一位补充要求，最后在主会话里看结论。",
+        "en": "DeepSeek Harness 的多智能体协作插件。子助手并行处理任务，你可以随时补充要求，最后在主会话看结论。 中文快速开始"
+      },
+      "risk_level": "moderate",
+      "risk_notes": [
+        "依赖 zod@4.4.3 存在已知漏洞（GHSA-mrhx-c7xc-m3w5） @ <dependencies>",
+        "读取浏览器 Cookie/存储（未发现值进入请求，需自行确认不外发） @ packages/project-mode/lib/client.js:4731"
+      ],
+      "risk_evidence": [
+        {
+          "explanation": "依赖 zod@4.4.3 存在已知漏洞（GHSA-mrhx-c7xc-m3w5）",
+          "file": "<dependencies>"
+        },
+        {
+          "explanation": "读取浏览器 Cookie/存储（未发现值进入请求，需自行确认不外发）",
+          "file": "packages/project-mode/lib/client.js",
+          "line": 4731
+        }
+      ],
+      "privacy_risk": true,
+      "privacy_notes": [
+        "读取浏览器 Cookie/存储（未发现值进入请求，需自行确认不外发）"
+      ],
+      "security_notes": [
+        "依赖 zod@4.4.3 存在已知漏洞（GHSA-mrhx-c7xc-m3w5）"
+      ],
+      "reviewed_commit": "a06bbccec6630adf05f4b7b395b6f8d8e46dd5d5",
+      "source": "discovered",
+      "review_status": "flagged",
+      "reviewed_at": "2026-12-24T10:26:34.250Z"
     }
   ]
 }

@@ -1,6 +1,48 @@
 {
-  "updated_at": "2026-12-23T10:07:25.421Z",
+  "updated_at": "2026-12-24T10:26:34.250Z",
   "decisions": [
+    {
+      "id": "Burns1028/moa-plus",
+      "verdict": "flagged",
+      "compatibility": {
+        "official": false,
+        "compatible": true,
+        "kind": "dsh-bundle+client",
+        "reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle / dsh.client manifest"
+      },
+      "findings": [
+        "依赖 zod@4.4.3 存在已知漏洞（GHSA-mrhx-c7xc-m3w5）"
+      ],
+      "privacy_notes": [
+        "读取浏览器 Cookie/存储（未发现值进入请求，需自行确认不外发）"
+      ],
+      "evidence": [
+        {
+          "rule": "osv-vuln",
+          "severity": "warning",
+          "explanation": "依赖 zod@4.4.3 存在已知漏洞（GHSA-mrhx-c7xc-m3w5）",
+          "file": "<dependencies>",
+          "line": 0,
+          "snippet": "zod@4.4.3"
+        }
+      ],
+      "trust_notes": [],
+      "reviewed_commit": "a06bbccec6630adf05f4b7b395b6f8d8e46dd5d5",
+      "review_mode": "full",
+      "scanned_files": 28,
+      "total_files": 464,
+      "osv": {
+        "status": "ok",
+        "findings": 1
+      },
+      "llm_review": {
+        "status": "skipped",
+        "verdict": "none",
+        "rationale": "未配置 LLM_API_KEY",
+        "error": ""
+      },
+      "reviewed_at": "2026-12-24T10:26:34.250Z"
+    },
     {
       "id": "ThinkFlowLab/OpenDirector",
       "verdict": "flagged",
@@ -64373,32 +64415,6 @@
         "verdict": "none",
         "rationale": "未配置 LLM_API_KEY",
         "error": ""
-      },
-      "reviewed_at": "2026-08-20T11:21:36.540Z"
-    },
-    {
-      "id": "alaliqing/claude-paper",
-      "verdict": "skip",
-      "compatibility": {
-        "official": false,
-        "compatible": false,
-        "kind": null,
-        "reason": "未检测到 DSH 插件注册文件（package.json 的 dsh.* manifest）或 DSH/Cordis 代码标记"
-      },
-      "findings": [],
-      "privacy_notes": [],
-      "evidence": [],
-      "trust_notes": [],
-      "reviewed_commit": "0af55d0daeae8e86571700fd1839feb6be9440a6",
-      "review_mode": "full",
-      "scanned_files": 0,
-      "total_files": 3088,
-      "osv": {
-        "status": "disabled",
-        "findings": 0
-      },
-      "llm_review": {
-        "status": "skipped"
       },
       "reviewed_at": "2026-08-20T11:21:36.540Z"
     }
