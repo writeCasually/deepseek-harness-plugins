@@ -1,6 +1,57 @@
 {
-  "updated_at": "2026-12-24T10:26:34.250Z",
+  "updated_at": "2026-12-25T10:37:57.571Z",
   "decisions": [
+    {
+      "id": "ChatCut-Inc/agent-plugin",
+      "verdict": "blocked",
+      "compatibility": {
+        "official": false,
+        "compatible": true,
+        "kind": "dsh-bundle",
+        "reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle manifest"
+      },
+      "findings": [
+        "通过子进程 shell 执行命令（child_process.exec/execSync）"
+      ],
+      "privacy_notes": [
+        "访问第三方网络地址（如 chatcut.io）",
+        "访问第三方网络地址（如 app.chatcut.io）",
+        "读取环境变量（可能包含敏感信息）",
+        "读取环境变量并访问第三方地址，需确认未外发敏感信息（如 api.chatcut.io、chatcut.io）",
+        "访问第三方网络地址（如 api.chatcut.io、chatcut.io）",
+        "读取本地环境配置文件（dotenv .env）",
+        "读取环境变量并访问第三方地址，需确认未外发敏感信息（如 gyan.dev、osxexperts.net）",
+        "访问第三方网络地址（如 gyan.dev、osxexperts.net）",
+        "读取环境变量并访问第三方地址，需确认未外发敏感信息（如 developers.openai.com）",
+        "访问第三方网络地址（如 developers.openai.com）"
+      ],
+      "evidence": [
+        {
+          "rule": "shell-exec",
+          "severity": "critical",
+          "explanation": "通过子进程 shell 执行命令（child_process.exec/execSync）",
+          "file": "codex-store/build.mjs",
+          "line": 244,
+          "snippet": "await rm(zipPath, { force: true });"
+        }
+      ],
+      "trust_notes": [],
+      "reviewed_commit": "d5cd6f4e7cdeec715448c810c9bb2581c10acffb",
+      "review_mode": "full",
+      "scanned_files": 27,
+      "total_files": 531,
+      "osv": {
+        "status": "skipped",
+        "findings": 0
+      },
+      "llm_review": {
+        "status": "skipped",
+        "verdict": "none",
+        "rationale": "未配置 LLM_API_KEY",
+        "error": ""
+      },
+      "reviewed_at": "2026-12-25T10:37:57.571Z"
+    },
     {
       "id": "Burns1028/moa-plus",
       "verdict": "flagged",
@@ -64353,68 +64404,6 @@
       },
       "llm_review": {
         "status": "skipped"
-      },
-      "reviewed_at": "2026-08-20T11:21:36.540Z"
-    },
-    {
-      "id": "text2future/flowix",
-      "verdict": "blocked",
-      "compatibility": {
-        "official": false,
-        "compatible": true,
-        "kind": "dsh-bundle",
-        "reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle manifest"
-      },
-      "findings": [
-        "依赖 @deepseek-ai/cordis 与知名包 ioredis 名称高度相似（编辑距离 2），存在仿冒风险",
-        "依赖 mermaid@11.15.0 存在已知漏洞（GHSA-2v8p-3f2j-5mp7, GHSA-3rrr-jr9j-h3q3, GHSA-6x64-9x62-f2gx）",
-        "依赖 js-yaml@4.2.0 存在已知漏洞（GHSA-52cp-r559-cp3m, GHSA-5p4m-2wfm-xmqj）"
-      ],
-      "privacy_notes": [
-        "读取环境变量（可能包含敏感信息）",
-        "读取本地凭据文件（如 .ssh/.aws/.npmrc）",
-        "访问第三方网络地址（如 x）"
-      ],
-      "evidence": [
-        {
-          "rule": "typosquat",
-          "severity": "warning",
-          "explanation": "依赖 @deepseek-ai/cordis 与知名包 ioredis 名称高度相似（编辑距离 2），存在仿冒风险",
-          "file": "package.json#3",
-          "line": 0,
-          "snippet": "@deepseek-ai/cordis"
-        },
-        {
-          "rule": "osv-vuln",
-          "severity": "warning",
-          "explanation": "依赖 mermaid@11.15.0 存在已知漏洞（GHSA-2v8p-3f2j-5mp7, GHSA-3rrr-jr9j-h3q3, GHSA-6x64-9x62-f2gx）",
-          "file": "<dependencies>",
-          "line": 0,
-          "snippet": "mermaid@11.15.0"
-        },
-        {
-          "rule": "osv-vuln",
-          "severity": "warning",
-          "explanation": "依赖 js-yaml@4.2.0 存在已知漏洞（GHSA-52cp-r559-cp3m, GHSA-5p4m-2wfm-xmqj）",
-          "file": "<dependencies>",
-          "line": 0,
-          "snippet": "js-yaml@4.2.0"
-        }
-      ],
-      "trust_notes": [],
-      "reviewed_commit": "29fc3660cfc8cbf5bfa0623e8df52fb55eb08099",
-      "review_mode": "full",
-      "scanned_files": 28,
-      "total_files": 8776,
-      "osv": {
-        "status": "ok",
-        "findings": 2
-      },
-      "llm_review": {
-        "status": "skipped",
-        "verdict": "none",
-        "rationale": "未配置 LLM_API_KEY",
-        "error": ""
       },
       "reviewed_at": "2026-08-20T11:21:36.540Z"
     }

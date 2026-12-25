@@ -1,6 +1,6 @@
 {
   "schema_version": 6,
-  "generated_at": "2026-12-25T01:14:32.451Z",
+  "generated_at": "2026-12-25T10:37:57.571Z",
   "plugins": [
     {
       "id": "omdsh-dev/dsh-open-in-vscode",
@@ -23015,10 +23015,9 @@
         "zh": "DeepSeek Harness 的多智能体协作插件。让子助手并行处理独立任务，随时向其中一位补充要求，最后在主会话里看结论。",
         "en": "DeepSeek Harness 的多智能体协作插件。子助手并行处理任务，你可以随时补充要求，最后在主会话看结论。 中文快速开始"
       },
-      "risk_level": "moderate",
+      "risk_level": "high",
       "risk_notes": [
-        "依赖 zod@4.4.3 存在已知漏洞（GHSA-mrhx-c7xc-m3w5） @ <dependencies>",
-        "读取浏览器 Cookie/存储（未发现值进入请求，需自行确认不外发） @ packages/project-mode/lib/client.js:4731"
+        "依赖 zod@4.4.3 存在已知漏洞（GHSA-mrhx-c7xc-m3w5） @ <dependencies>"
       ],
       "risk_evidence": [
         {
@@ -23032,12 +23031,8 @@
         }
       ],
       "privacy_risk": true,
-      "privacy_notes": [
-        "读取浏览器 Cookie/存储（未发现值进入请求，需自行确认不外发）"
-      ],
-      "security_notes": [
-        "依赖 zod@4.4.3 存在已知漏洞（GHSA-mrhx-c7xc-m3w5）"
-      ],
+      "privacy_notes": [],
+      "security_notes": [],
       "reviewed_commit": "a06bbccec6630adf05f4b7b395b6f8d8e46dd5d5",
       "source": "discovered",
       "review_status": "flagged",
