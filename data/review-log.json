@@ -1,6 +1,48 @@
 {
-  "updated_at": "2026-12-25T10:37:57.571Z",
+  "updated_at": "2026-12-26T10:04:11.374Z",
   "decisions": [
+    {
+      "id": "DeadInternetStudios/100x-engineer-skill",
+      "verdict": "blocked",
+      "compatibility": {
+        "official": false,
+        "compatible": true,
+        "kind": "dsh-bundle",
+        "reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle manifest"
+      },
+      "findings": [
+        "包含破坏性系统命令（rm -rf 根目录/主目录等）"
+      ],
+      "privacy_notes": [
+        "读取环境变量（可能包含敏感信息）"
+      ],
+      "evidence": [
+        {
+          "rule": "destructive",
+          "severity": "critical",
+          "explanation": "包含破坏性系统命令（rm -rf 根目录/主目录等）",
+          "file": "lib/commands/install.mjs",
+          "line": 24,
+          "snippet": "An install that runs from npm's npx cache, a folder npm owns and that \\`rm -rf ~/.npm\\` empties, first copies the"
+        }
+      ],
+      "trust_notes": [],
+      "reviewed_commit": "37ee2d690fa77baa732ebc6daa8e8fe3b3090eea",
+      "review_mode": "full",
+      "scanned_files": 9,
+      "total_files": 1175,
+      "osv": {
+        "status": "skipped",
+        "findings": 0
+      },
+      "llm_review": {
+        "status": "skipped",
+        "verdict": "none",
+        "rationale": "未配置 LLM_API_KEY",
+        "error": ""
+      },
+      "reviewed_at": "2026-12-26T10:04:11.374Z"
+    },
     {
       "id": "ChatCut-Inc/agent-plugin",
       "verdict": "blocked",
@@ -64378,32 +64420,6 @@
         "verdict": "none",
         "rationale": "未配置 LLM_API_KEY",
         "error": ""
-      },
-      "reviewed_at": "2026-08-20T11:21:36.540Z"
-    },
-    {
-      "id": "Minara-AI/minara-skills",
-      "verdict": "skip",
-      "compatibility": {
-        "official": false,
-        "compatible": false,
-        "kind": null,
-        "reason": "未检测到 DSH 插件注册文件（package.json 的 dsh.* manifest）或 DSH/Cordis 代码标记"
-      },
-      "findings": [],
-      "privacy_notes": [],
-      "evidence": [],
-      "trust_notes": [],
-      "reviewed_commit": "b93aba1029827c37cf5ad82b19bfa8c289912091",
-      "review_mode": "full",
-      "scanned_files": 0,
-      "total_files": 38,
-      "osv": {
-        "status": "disabled",
-        "findings": 0
-      },
-      "llm_review": {
-        "status": "skipped"
       },
       "reviewed_at": "2026-08-20T11:21:36.540Z"
     }
