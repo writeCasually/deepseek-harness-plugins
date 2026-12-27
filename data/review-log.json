@@ -1,6 +1,126 @@
 {
-  "updated_at": "2026-12-26T10:04:11.374Z",
+  "updated_at": "2026-12-27T10:20:57.696Z",
   "decisions": [
+    {
+      "id": "sleepy-zone/sleepy-character-lab",
+      "verdict": "blocked",
+      "compatibility": {
+        "official": false,
+        "compatible": true,
+        "kind": "dsh-bundle+client",
+        "reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle / dsh.client manifest"
+      },
+      "findings": [
+        "监听键盘输入事件",
+        "监听键盘输入事件",
+        "通过子进程 shell 执行命令（child_process.exec/execSync）",
+        "通过子进程 shell 执行命令（child_process.exec/execSync）",
+        "通过子进程 shell 执行命令（child_process.exec/execSync）",
+        "通过子进程 shell 执行命令（child_process.exec/execSync）",
+        "通过子进程 shell 执行命令（child_process.exec/execSync）",
+        "通过子进程 shell 执行命令（child_process.exec/execSync）",
+        "通过子进程 shell 执行命令（child_process.exec/execSync）"
+      ],
+      "privacy_notes": [
+        "读取环境变量并访问第三方地址，需确认未外发敏感信息（如 ai-pose-database-mcp.agiaibusi.workers.dev、ai-pose-database.pages.dev）",
+        "访问第三方网络地址（如 ai-pose-database-mcp.agiaibusi.workers.dev、ai-pose-database.pages.dev）",
+        "读取环境变量（可能包含敏感信息）",
+        "读取浏览器 Cookie/存储（未发现值进入请求，需自行确认不外发）",
+        "访问第三方网络地址（如 ai-pose-database.pages.dev）"
+      ],
+      "evidence": [
+        {
+          "rule": "keylog",
+          "severity": "warning",
+          "explanation": "监听键盘输入事件",
+          "file": "research/lace-study/main.js",
+          "line": 357,
+          "snippet": "addEventListener('keydown',e=>{"
+        },
+        {
+          "rule": "keylog",
+          "severity": "warning",
+          "explanation": "监听键盘输入事件",
+          "file": "skills/sleepy-lace-interaction/assets/template/main.js",
+          "line": 361,
+          "snippet": "addEventListener('keydown',e=>{"
+        },
+        {
+          "rule": "shell-exec",
+          "severity": "warning",
+          "explanation": "通过子进程 shell 执行命令（child_process.exec/execSync）",
+          "file": "skills/sleepy-character-orbit/scripts/orbit.mjs",
+          "line": 43,
+          "snippet": "const {streams}=JSON.parse(execFileSync('ffprobe',['-v','error','-count_frames','-show_streams','-of','json',file]))"
+        },
+        {
+          "rule": "shell-exec",
+          "severity": "warning",
+          "explanation": "通过子进程 shell 执行命令（child_process.exec/execSync）",
+          "file": "skills/sleepy-character-orbit/scripts/orbit.mjs",
+          "line": 63,
+          "snippet": "writeFileSync(join(temp,'Orbit.html'),html)"
+        },
+        {
+          "rule": "shell-exec",
+          "severity": "warning",
+          "explanation": "通过子进程 shell 执行命令（child_process.exec/execSync）",
+          "file": "skills/sleepy-character-orbit/scripts/orbit.mjs",
+          "line": 64,
+          "snippet": "execFileSync(python,['-I','-m','zipfile','-c','Orbit.zip','Orbit.html'],{cwd:temp})"
+        },
+        {
+          "rule": "shell-exec",
+          "severity": "warning",
+          "explanation": "通过子进程 shell 执行命令（child_process.exec/execSync）",
+          "file": "skills/sleepy-character-orbit/scripts/plates.mjs",
+          "line": 8,
+          "snippet": "return execFileSync('ffmpeg',['-nostdin','-v','error','-y',...args],{input,maxBuffer:96*1024*1024})"
+        },
+        {
+          "rule": "shell-exec",
+          "severity": "critical",
+          "explanation": "通过子进程 shell 执行命令（child_process.exec/execSync）",
+          "file": "research/demo/build.mjs",
+          "line": 15,
+          "snippet": "const info=JSON.parse(execFileSync('ffprobe',['-v','error','-count_frames','-show_streams','-of','json','pipe:0'],{input:clip}))"
+        },
+        {
+          "rule": "shell-exec",
+          "severity": "critical",
+          "explanation": "通过子进程 shell 执行命令（child_process.exec/execSync）",
+          "file": "research/demo/build.mjs",
+          "line": 26,
+          "snippet": "return execFileSync('ffmpeg',['-v','error','-i','pipe:0','-vf','select=eq(n\\\\,'+frame+')',"
+        },
+        {
+          "rule": "shell-exec",
+          "severity": "critical",
+          "explanation": "通过子进程 shell 执行命令（child_process.exec/execSync）",
+          "file": "research/demo/build.mjs",
+          "line": 38,
+          "snippet": "'[p]palettegen=stats_mode=diff[pal];[q][pal]paletteuse=dither=bayer:bayer_scale=3:diff_mode=rectangle'"
+        }
+      ],
+      "trust_notes": [
+        "仓库创建不足 30 天（2026-12-01）"
+      ],
+      "reviewed_commit": "768e63345c033a725c8e2834678124b2d99597b6",
+      "review_mode": "full",
+      "scanned_files": 13,
+      "total_files": 117,
+      "osv": {
+        "status": "ok",
+        "findings": 0
+      },
+      "llm_review": {
+        "status": "skipped",
+        "verdict": "none",
+        "rationale": "未配置 LLM_API_KEY",
+        "error": ""
+      },
+      "reviewed_at": "2026-12-27T10:20:57.696Z"
+    },
     {
       "id": "DeadInternetStudios/100x-engineer-skill",
       "verdict": "blocked",
@@ -64382,37 +64502,6 @@
       "total_files": 60,
       "osv": {
         "status": "ok",
-        "findings": 0
-      },
-      "llm_review": {
-        "status": "skipped",
-        "verdict": "none",
-        "rationale": "未配置 LLM_API_KEY",
-        "error": ""
-      },
-      "reviewed_at": "2026-08-20T11:21:36.540Z"
-    },
-    {
-      "id": "linhay/harmony-next.skills",
-      "verdict": "approved",
-      "compatibility": {
-        "official": false,
-        "compatible": true,
-        "kind": "dsh-bundle",
-        "reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle manifest"
-      },
-      "findings": [],
-      "privacy_notes": [],
-      "evidence": [],
-      "trust_notes": [
-        "未声明开源许可证"
-      ],
-      "reviewed_commit": "880420ccaede758845daa3e86154c4e02e6f2249",
-      "review_mode": "full",
-      "scanned_files": 5,
-      "total_files": 3856,
-      "osv": {
-        "status": "skipped",
         "findings": 0
       },
       "llm_review": {
