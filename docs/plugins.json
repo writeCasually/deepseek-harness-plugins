@@ -22992,6 +22992,47 @@
       "source": "discovered",
       "review_status": "flagged",
       "reviewed_at": "2026-12-24T10:26:34.250Z"
+    },
+    {
+      "id": "beacon-ai-labs/dsh-explore",
+      "name": "dsh-explore",
+      "author": "beacon-ai-labs",
+      "description": "DSH Explore is a DeepSeek Harness plugin to discover, preview, and remix interactive AI projects.",
+      "repo_url": "https://github.com/beacon-ai-labs/dsh-explore",
+      "homepage": "https://dshapp.ai/",
+      "stars": 77,
+      "forks": 1,
+      "open_issues": 4,
+      "watchers": 0,
+      "pushed_at": "2026-12-28T06:13:03Z",
+      "archived": false,
+      "language": null,
+      "license": "NOASSERTION",
+      "topics": [
+        "ai-projects",
+        "creative-ai",
+        "creative-coding",
+        "data-visualization",
+        "deepseek",
+        "deepseek-harness",
+        "dsh",
+        "dsh-apps",
+        "dsh-explore",
+        "dsh-plugin",
+        "inspiration",
+        "interactive-html",
+        "vibe-coding"
+      ],
+      "category": "plugin",
+      "kind": "dsh-bundle+client",
+      "official": false,
+      "compatibility": "compatible",
+      "compatibility_reason": "package.json 声明 dsh.bundle 和 dsh.client",
+      "description_i18n": {
+        "zh": "DSH Explore 让你在 DeepSeek Harness 对话里查找 AI 作品，在侧栏试玩小游戏、探索 3D 场景和交互图表。支持改编的作品可生成带作者与原作链接的提示词草稿。",
+        "en": "Find interactive AI projects in DeepSeek Harness and try games, 3D scenes and charts in the sidebar. Supported projects include a Remix prompt draft with creator credit and a link to the original."
+      },
+      "review_status": "pending"
     }
   ]
 }
