@@ -1,6 +1,32 @@
 {
-  "updated_at": "2026-12-29T11:02:43.578Z",
+  "updated_at": "2026-12-30T10:48:20.735Z",
   "decisions": [
+    {
+      "id": "vostride/vostride",
+      "verdict": "skip",
+      "compatibility": {
+        "official": false,
+        "compatible": false,
+        "kind": null,
+        "reason": "未检测到 DSH 插件注册文件（package.json 的 dsh.* manifest）或 DSH/Cordis 代码标记"
+      },
+      "findings": [],
+      "privacy_notes": [],
+      "evidence": [],
+      "trust_notes": [],
+      "reviewed_commit": "9b3872a837a29046589c135ea03fc0e0c3d1ae19",
+      "review_mode": "full",
+      "scanned_files": 0,
+      "total_files": 4371,
+      "osv": {
+        "status": "disabled",
+        "findings": 0
+      },
+      "llm_review": {
+        "status": "skipped"
+      },
+      "reviewed_at": "2026-12-30T10:48:20.735Z"
+    },
     {
       "id": "binkljinokef/dsh-purge",
       "verdict": "skip",
@@ -64450,32 +64476,6 @@
       "review_mode": "full",
       "scanned_files": 0,
       "total_files": 2312,
-      "osv": {
-        "status": "disabled",
-        "findings": 0
-      },
-      "llm_review": {
-        "status": "skipped"
-      },
-      "reviewed_at": "2026-08-20T11:21:36.540Z"
-    },
-    {
-      "id": "PM-Shawn/Abu-Cowork",
-      "verdict": "skip",
-      "compatibility": {
-        "official": false,
-        "compatible": false,
-        "kind": null,
-        "reason": "未检测到 DSH 插件注册文件（package.json 的 dsh.* manifest）或 DSH/Cordis 代码标记"
-      },
-      "findings": [],
-      "privacy_notes": [],
-      "evidence": [],
-      "trust_notes": [],
-      "reviewed_commit": "bc6dd4e7e5110f3406119a27bb134bd4d1b02a84",
-      "review_mode": "full",
-      "scanned_files": 0,
-      "total_files": 1907,
       "osv": {
         "status": "disabled",
         "findings": 0
