@@ -1,6 +1,51 @@
 {
-  "updated_at": "2026-12-30T10:48:20.735Z",
+  "updated_at": "2026-12-31T11:00:11.574Z",
   "decisions": [
+    {
+      "id": "SenmuuuuW/dsh-Grind",
+      "verdict": "flagged",
+      "compatibility": {
+        "official": false,
+        "compatible": true,
+        "kind": "dsh-bundle+client",
+        "reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle / dsh.client manifest"
+      },
+      "findings": [
+        "依赖 katex@0.16.47 存在已知漏洞（GHSA-238p-pmpm-9mq7）"
+      ],
+      "privacy_notes": [
+        "读取浏览器 Cookie/存储（未发现值进入请求，需自行确认不外发）",
+        "访问第三方网络地址（如 commons.wikimedia.org）"
+      ],
+      "evidence": [
+        {
+          "rule": "osv-vuln",
+          "severity": "warning",
+          "explanation": "依赖 katex@0.16.47 存在已知漏洞（GHSA-238p-pmpm-9mq7）",
+          "file": "<dependencies>",
+          "line": 0,
+          "snippet": "katex@0.16.47"
+        }
+      ],
+      "trust_notes": [
+        "仓库创建不足 30 天（2026-12-25）"
+      ],
+      "reviewed_commit": "57321b1af96bc940870d7e52b3773c7e0d251f55",
+      "review_mode": "full",
+      "scanned_files": 28,
+      "total_files": 4431,
+      "osv": {
+        "status": "ok",
+        "findings": 1
+      },
+      "llm_review": {
+        "status": "skipped",
+        "verdict": "none",
+        "rationale": "未配置 LLM_API_KEY",
+        "error": ""
+      },
+      "reviewed_at": "2026-12-31T11:00:11.574Z"
+    },
     {
       "id": "vostride/vostride",
       "verdict": "skip",
@@ -64456,32 +64501,6 @@
         "verdict": "none",
         "rationale": "未配置 LLM_API_KEY",
         "error": ""
-      },
-      "reviewed_at": "2026-08-20T11:21:36.540Z"
-    },
-    {
-      "id": "tingly-dev/tingly-box",
-      "verdict": "skip",
-      "compatibility": {
-        "official": false,
-        "compatible": false,
-        "kind": null,
-        "reason": "未检测到 DSH 插件注册文件（package.json 的 dsh.* manifest）或 DSH/Cordis 代码标记"
-      },
-      "findings": [],
-      "privacy_notes": [],
-      "evidence": [],
-      "trust_notes": [],
-      "reviewed_commit": "bfdaacf68890ecd02e67b98175de2520db518528",
-      "review_mode": "full",
-      "scanned_files": 0,
-      "total_files": 2312,
-      "osv": {
-        "status": "disabled",
-        "findings": 0
-      },
-      "llm_review": {
-        "status": "skipped"
       },
       "reviewed_at": "2026-08-20T11:21:36.540Z"
     }
