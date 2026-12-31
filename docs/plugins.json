@@ -1,6 +1,6 @@
 {
   "schema_version": 6,
-  "generated_at": "2026-12-31T01:39:02.701Z",
+  "generated_at": "2026-12-31T11:00:11.574Z",
   "plugins": [
     {
       "id": "omdsh-dev/dsh-open-in-vscode",
@@ -22992,6 +22992,71 @@
       "source": "discovered",
       "review_status": "flagged",
       "reviewed_at": "2026-12-24T10:26:34.250Z"
+    },
+    {
+      "id": "SenmuuuuW/dsh-Grind",
+      "name": "dsh-Grind",
+      "author": "SenmuuuuW",
+      "description": "DSH-Grind：DeepSeek Harness 的白板导师。没懂的地方圈住就能问，听完换你讲一遍。",
+      "repo_url": "https://github.com/SenmuuuuW/dsh-Grind",
+      "homepage": "https://github.com/SenmuuuuW/dsh-Grind",
+      "stars": 762,
+      "forks": 46,
+      "open_issues": 17,
+      "watchers": 0,
+      "pushed_at": "2026-12-31T10:15:22Z",
+      "archived": false,
+      "language": "TypeScript",
+      "license": "MIT",
+      "topics": [
+        "ai-tutor",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "education",
+        "feynman-technique",
+        "learning",
+        "whiteboard"
+      ],
+      "category": "plugin",
+      "kind": "dsh-bundle+client",
+      "official": false,
+      "compatibility": "compatible",
+      "compatibility_reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle / dsh.client manifest",
+      "risk_level": "moderate",
+      "risk_notes": [
+        "依赖 katex@0.16.47 存在已知漏洞（GHSA-238p-pmpm-9mq7） @ <dependencies>",
+        "读取浏览器 Cookie/存储（未发现值进入请求，需自行确认不外发） @ tools/preview/main.tsx:39",
+        "访问第三方网络地址（如 commons.wikimedia.org） @ tools/preview/main.tsx:86"
+      ],
+      "risk_evidence": [
+        {
+          "explanation": "依赖 katex@0.16.47 存在已知漏洞（GHSA-238p-pmpm-9mq7）",
+          "file": "<dependencies>"
+        },
+        {
+          "explanation": "读取浏览器 Cookie/存储（未发现值进入请求，需自行确认不外发）",
+          "file": "tools/preview/main.tsx",
+          "line": 39
+        },
+        {
+          "explanation": "访问第三方网络地址（如 commons.wikimedia.org）",
+          "file": "tools/preview/main.tsx",
+          "line": 86
+        }
+      ],
+      "privacy_risk": true,
+      "privacy_notes": [
+        "读取浏览器 Cookie/存储（未发现值进入请求，需自行确认不外发）",
+        "访问第三方网络地址（如 commons.wikimedia.org）"
+      ],
+      "security_notes": [
+        "依赖 katex@0.16.47 存在已知漏洞（GHSA-238p-pmpm-9mq7）"
+      ],
+      "reviewed_commit": "57321b1af96bc940870d7e52b3773c7e0d251f55",
+      "source": "discovered",
+      "review_status": "flagged",
+      "reviewed_at": "2026-12-31T11:00:11.574Z"
     }
   ]
 }
