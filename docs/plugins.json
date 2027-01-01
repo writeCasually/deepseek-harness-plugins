@@ -1,6 +1,6 @@
 {
   "schema_version": 6,
-  "generated_at": "2027-01-01T01:51:49.113Z",
+  "generated_at": "2027-01-01T11:09:33.300Z",
   "plugins": [
     {
       "id": "omdsh-dev/dsh-open-in-vscode",
@@ -23023,11 +23023,9 @@
       "official": false,
       "compatibility": "compatible",
       "compatibility_reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle / dsh.client manifest",
-      "risk_level": "moderate",
+      "risk_level": "high",
       "risk_notes": [
-        "依赖 katex@0.16.47 存在已知漏洞（GHSA-238p-pmpm-9mq7） @ <dependencies>",
-        "读取浏览器 Cookie/存储（未发现值进入请求，需自行确认不外发） @ tools/preview/main.tsx:39",
-        "访问第三方网络地址（如 commons.wikimedia.org） @ tools/preview/main.tsx:86"
+        "依赖 katex@0.16.47 存在已知漏洞（GHSA-238p-pmpm-9mq7） @ <dependencies>"
       ],
       "risk_evidence": [
         {
@@ -23046,19 +23044,129 @@
         }
       ],
       "privacy_risk": true,
-      "privacy_notes": [
-        "读取浏览器 Cookie/存储（未发现值进入请求，需自行确认不外发）",
-        "访问第三方网络地址（如 commons.wikimedia.org）"
-      ],
-      "security_notes": [
-        "依赖 katex@0.16.47 存在已知漏洞（GHSA-238p-pmpm-9mq7）"
-      ],
+      "privacy_notes": [],
+      "security_notes": [],
       "reviewed_commit": "57321b1af96bc940870d7e52b3773c7e0d251f55",
       "source": "discovered",
       "review_status": "flagged",
       "reviewed_at": "2026-12-31T11:00:11.574Z",
       "description_i18n": {},
       "description_i18n_checked_at": "2026-12-31T12:59:03.829Z"
+    },
+    {
+      "id": "everyinfra/everyinfra-agent-plugins",
+      "name": "everyinfra-agent-plugins",
+      "author": "everyinfra",
+      "description": "EveryInfra MCP server & agent plugin: scraper API for TikTok, Instagram, Amazon, YouTube, Xiaohongshu & Douyin. 184 platforms (1,913 Data & SEO/GEO APIs) + 17 AI search.",
+      "repo_url": "https://github.com/everyinfra/everyinfra-agent-plugins",
+      "homepage": "https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=repo&utm_campaign=listing_2026q4&utm_content=everyinfra-agent-plugins",
+      "stars": 2602,
+      "forks": 19,
+      "open_issues": 0,
+      "watchers": 0,
+      "pushed_at": "2027-01-01T10:34:28Z",
+      "archived": false,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "topics": [
+        "ai-agents",
+        "amazon-scraper",
+        "claude-code",
+        "cursor",
+        "douyin",
+        "dsh",
+        "dsh-plugin",
+        "everyinfra",
+        "instagram-api",
+        "linkedin-scraper",
+        "mcp",
+        "mcp-server",
+        "model-context-protocol",
+        "reddit-api",
+        "serp-api",
+        "tiktok-api",
+        "twitter-api",
+        "web-scraping",
+        "xiaohongshu",
+        "youtube-api"
+      ],
+      "category": "plugin",
+      "kind": "dsh-bundle",
+      "official": false,
+      "compatibility": "compatible",
+      "compatibility_reason": "存在 DSH 插件注册文件：package.json 声明 dsh.bundle manifest",
+      "description_i18n": {
+        "zh": "一个 API Key、一个 MCP 地址，拿到公开网页数据：184 个平台的 1,913 个数据接口、9 大视频平台按平台垂直字幕/转写（原生字幕 $0.56/千次，长视频 ASR $2.50/千分钟）与 17 个网页搜索工具。每千次调用 $0.56 起，失败不计费。",
+        "en": "One API key and one hosted Remote MCP Server (https://api.everyinfra.com/mcp) for public web data scraping across 184 platforms and 1,913 structured APIs (11 categories) — covering social media (X/Twitter, Reddit, TikTok & TikTok Shop, Instagram, YouTube"
+      },
+      "risk_level": "moderate",
+      "risk_notes": [
+        "依赖 ai@5.0.0 存在已知漏洞（GHSA-rwvc-j5jr-mgvh） @ <dependencies>",
+        "访问第三方网络地址（如 api.everyinfra.com、everyinfra.com） @ anthropic-claude-ts/src/index.ts:3",
+        "访问第三方网络地址（如 everyinfra.com） @ sdks/node/src/index.ts:6",
+        "读取本地环境配置文件（dotenv .env） @ vercel-ai-sdk/src/index.ts",
+        "访问第三方网络地址（如 api.everyinfra.com、api.everyinfra.com.、everyinfra.com） @ vercel-ai-sdk/src/index.ts:4",
+        "访问第三方网络地址（如 api.everyinfra.com） @ sdks/node/src/client.ts:51",
+        "访问第三方网络地址（如 api.everyinfra.com、example.com、vimeo.com） @ anthropic-claude-ts/test/index.test.ts:42",
+        "访问第三方网络地址（如 developers.cloudflare.com、edge.example.com、example.com、vimeo.com） @ cloudflare-worker/test/worker.test.ts:6"
+      ],
+      "risk_evidence": [
+        {
+          "explanation": "依赖 ai@5.0.0 存在已知漏洞（GHSA-rwvc-j5jr-mgvh）",
+          "file": "<dependencies>"
+        },
+        {
+          "explanation": "访问第三方网络地址（如 api.everyinfra.com、everyinfra.com）",
+          "file": "anthropic-claude-ts/src/index.ts",
+          "line": 3
+        },
+        {
+          "explanation": "访问第三方网络地址（如 everyinfra.com）",
+          "file": "sdks/node/src/index.ts",
+          "line": 6
+        },
+        {
+          "explanation": "读取本地环境配置文件（dotenv .env）",
+          "file": "vercel-ai-sdk/src/index.ts"
+        },
+        {
+          "explanation": "访问第三方网络地址（如 api.everyinfra.com、api.everyinfra.com.、everyinfra.com）",
+          "file": "vercel-ai-sdk/src/index.ts",
+          "line": 4
+        },
+        {
+          "explanation": "访问第三方网络地址（如 api.everyinfra.com）",
+          "file": "sdks/node/src/client.ts",
+          "line": 51
+        },
+        {
+          "explanation": "访问第三方网络地址（如 api.everyinfra.com、example.com、vimeo.com）",
+          "file": "anthropic-claude-ts/test/index.test.ts",
+          "line": 42
+        },
+        {
+          "explanation": "访问第三方网络地址（如 developers.cloudflare.com、edge.example.com、example.com、vimeo.com）",
+          "file": "cloudflare-worker/test/worker.test.ts",
+          "line": 6
+        }
+      ],
+      "privacy_risk": true,
+      "privacy_notes": [
+        "访问第三方网络地址（如 api.everyinfra.com、everyinfra.com）",
+        "访问第三方网络地址（如 everyinfra.com）",
+        "读取本地环境配置文件（dotenv .env）",
+        "访问第三方网络地址（如 api.everyinfra.com、api.everyinfra.com.、everyinfra.com）",
+        "访问第三方网络地址（如 api.everyinfra.com）",
+        "访问第三方网络地址（如 api.everyinfra.com、example.com、vimeo.com）",
+        "访问第三方网络地址（如 developers.cloudflare.com、edge.example.com、example.com、vimeo.com）"
+      ],
+      "security_notes": [
+        "依赖 ai@5.0.0 存在已知漏洞（GHSA-rwvc-j5jr-mgvh）"
+      ],
+      "reviewed_commit": "074084ad9af3808a63f06b4467e804f0cd3332dd",
+      "source": "discovered",
+      "review_status": "flagged",
+      "reviewed_at": "2027-01-01T11:09:33.300Z"
     }
   ]
 }
